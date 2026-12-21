@@ -207,6 +207,22 @@ def main():
         rng.shuffle(t)
 
     sign_list = [{"id": s["id"], "n": s["name"], "f": s["file"]} for s in signs]
+
+    # real exam cards: pictures stay on the source site, only page layout + answer keys are kept
+    real = []
+    cards_path = os.path.join(DATA, "cards.json")
+    if os.path.exists(cards_path):
+        cards = json.load(open(cards_path, encoding="utf-8"))["cards"]
+        for c in cards:
+            for i, key in enumerate(c["key"]):
+                if not key:
+                    continue  # answer missing on the source page
+                pg = c["pages"][i // 10]
+                x0, y0, x1, y1 = pg["cells"][i % 10]
+                pad = 8
+                box = [max(0, x0 - pad), max(0, y0 - pad), min(pg["w"], x1 + pad), min(pg["h"], y1 + pad)]
+                real.append({"id": f"K{c['n']:02d}-{i + 1:02d}", "c": c["n"], "n": i + 1, "u": pg["u"],
+                             "w": pg["w"], "h": pg["h"], "b": box, "a": key})
     out = {
         "built": "2026-12-21",
         "sources": [
@@ -219,12 +235,14 @@ def main():
         "questions": questions,
         "tickets": tickets,
         "signs": sign_list,
+        "real": real,
+        "realSource": "https://bilguuntulga.com/durmiin-test/",
     }
     js = "window.QDATA = " + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\n"
     with open(os.path.join(ROOT, "data.js"), "w", encoding="utf-8") as f:
         f.write(js)
     sys.stdout.reconfigure(encoding="utf-8")
-    print(f"{len(questions)} questions, {n_tickets} tickets, {len(topics)} topics, data.js {len(js.encode())//1024} KB")
+    print(f"{len(questions)} questions, {n_tickets} tickets, {len(topics)} topics, {len(real)} real card questions, data.js {len(js.encode())//1024} KB")
     for s in sections:
         cnt = sum(1 for q in questions if q["id"][0] == s["k"])
         print(f"  {s['k']} {s['n']}: {cnt}")

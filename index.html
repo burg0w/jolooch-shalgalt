@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Жолооны шалгалт</title>
-<meta name="claude:search" content="Жолооны үнэмлэхийн онолын шалгалтад бэлдэх вэб: 800 олон сонголттой асуулт, 40 билет, сэдвээрх дадлага, 20 минутын шалгалтын горим, алдаагаа давтах, замын тэмдгийн зурагт лавлах. Цэнхэр замын тэмдгийн өнгө, албан ёсны тэмдгийн зургууд бүхий тест апп. Driving theory test practice, traffic rules quiz, road sign quiz.">
+<meta name="claude:search" content="Жолооны үнэмлэхийн онолын шалгалтад бэлдэх вэб: 800 олон сонголттой асуулт, 40 билет, жинхэнэ шалгалтын 40 картын зурагтай асуултыг санамсаргүй асууж үр дүнг харуулах горим, сэдвээрх дадлага, 20 минутын шалгалт, алдаагаа давтах, замын тэмдгийн зурагт лавлах. Цэнхэр замын тэмдгийн өнгө, албан ёсны тэмдгийн зургууд бүхий тест апп. Driving theory test practice, traffic rules quiz, road sign quiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap" rel="stylesheet">
@@ -130,6 +130,15 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0;font-weight:700}
 .qnav{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 40px;max-width:860px}
 .qnav .sp{flex:1}
 
+.crop{position:relative;overflow:hidden;width:100%;max-width:680px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.crop img{position:absolute;max-width:none;height:auto;display:block}
+.crop .miss{position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center;color:#333;font-size:15px;background:#f3f5f8}
+#q-crop{margin-bottom:16px}
+.opts.nums{display:flex;flex-wrap:wrap;gap:10px}
+.opts.nums .opt{display:grid;place-items:center;grid-template-columns:1fr;width:60px;height:56px;min-height:0;padding:0;font-size:22px;font-weight:700}
+.rv .crop{margin:6px 0 10px}
+.rv .crop img{float:none;margin:0;width:auto}
+
 /* result */
 .score{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-block:24px}
 .score b{font-size:clamp(48px,8vw,76px);line-height:1}
@@ -166,6 +175,7 @@ footer p{margin:4px 0;max-width:900px}
     <a class="brand" href="#home"><i>Ж</i>Жолооны шалгалт</a>
     <nav class="scroll" id="nav">
       <a href="#home">Нүүр</a>
+      <a href="#cards">Жинхэнэ карт</a>
       <a href="#exam">Шалгалт</a>
       <a href="#tickets">Билет</a>
       <a href="#topics">Сэдвээр</a>
@@ -216,6 +226,20 @@ footer p{margin:4px 0;max-width:900px}
       <h2>Шалгалтын горим</h2>
       <p class="lead">Бүх сэдвээс санамсаргүй 20 асуулт. 20 минутын дотор хариулна. 18 ба түүнээс дээш зөв бол тэнцэнэ. Хариу нь шалгалтын төгсгөлд харагдана.</p>
       <div class="row"><button class="btn b" id="start-exam" type="button">Шалгалт эхлүүлэх</button><span class="muted" id="exam-resume"></span></div>
+    </div>
+  </section>
+
+  <section id="v-cards" hidden>
+    <div class="section wrap">
+      <h2>Жинхэнэ шалгалтын карт</h2>
+      <p class="lead">Шалгалтын 40 карт, 800 зурагтай асуулт. Асуулт болон хариултын түлхүүрийг <a href="https://bilguuntulga.com/durmiin-test/" target="_blank" rel="noopener">Билгүүн Тулга авто сургуулийн сайтаас</a> шууд харуулж байна. Зургууд тэр сайтаас ачаалагддаг тул интернэт шаардлагатай.</p>
+      <div class="row" style="margin-bottom:22px">
+        <button class="btn b" id="r-exam" type="button">Санамсаргүй 20 асуулт · шалгалт</button>
+        <button class="btn y" id="r-prac" type="button">Санамсаргүй дадлага</button>
+      </div>
+      <p class="muted" id="r-note"></p>
+      <label class="toggle"><input type="checkbox" id="cinstant" checked> Карт ажиллахдаа хариулт бүрийн дараа зөв хариуг шууд харуулах</label>
+      <div class="tickets" id="cards"></div>
     </div>
   </section>
 
@@ -270,6 +294,7 @@ footer p{margin:4px 0;max-width:900px}
       <article class="card">
         <p class="chip" id="q-topic"></p>
         <img class="qimg" id="q-img" alt="Замын тэмдэг" hidden>
+        <div id="q-crop" hidden></div>
         <h3 class="qt" id="q-text"></h3>
         <div class="opts" id="opts"></div>
         <div class="fb" id="fb" hidden></div>
@@ -308,7 +333,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LETTERS = ['А','Б','В','Г'];
 const EXAM_N = 20, EXAM_MIN = 20, PASS_WRONG = 2;
-const K = {stats:'zhd.v1.stats', tickets:'zhd.v1.tickets', exams:'zhd.v1.exams', sess:'zhd.v1.sess', prefs:'zhd.v1.prefs'};
+const K = {stats:'zhd.v1.stats', tickets:'zhd.v1.tickets', exams:'zhd.v1.exams', sess:'zhd.v1.sess', prefs:'zhd.v1.prefs', cards:'zhd.v1.cards'};
 
 const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } };
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
@@ -316,9 +341,13 @@ const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } cat
 if (!D) { $('boot').textContent = 'data.js файл олдсонгүй. index.html-тэй нэг хавтаст байгаа эсэхийг шалгана уу.'; throw new Error('no data'); }
 
 const Q = new Map(D.questions.map(q => [q.id, q]));
+const R = (D.real || []).map(r => ({...r, real: 1, o: ['1', '2', '3', '4', '5'], a: r.a - 1}));
+R.forEach(q => Q.set(q.id, q));
+const RMODES = ['rexam', 'rprac', 'card'];
 const secOf = q => q.id[0];
 let stats = load(K.stats, {});     // id -> [seen, correct, last(1|0)]
 let tbest = load(K.tickets, {});   // ticket no -> best score
+let cbest = load(K.cards, {});     // real card no -> best score
 let exams = load(K.exams, []);     // [{d, s, n, sec}]
 let prefs = load(K.prefs, {instant: true});
 let S = null;                      // current session
@@ -334,12 +363,14 @@ function record(id, ok) {
   s[0]++; if (ok) s[1]++; s[2] = ok ? 1 : 0;
   stats[id] = s; save(K.stats, stats);
 }
-const mistakes = () => D.questions.filter(q => stats[q.id] && stats[q.id][2] === 0).map(q => q.id);
+const mistakes = () => [...Q.values()].filter(q => stats[q.id] && stats[q.id][2] === 0).map(q => q.id);
+const crop = q => `<div class="crop" style="aspect-ratio:${q.b[2] - q.b[0]}/${q.b[3] - q.b[1]}"><img src="${esc(q.u)}" alt="Карт ${q.c}, ${q.n}-р асуулт" style="width:${100 * q.w / (q.b[2] - q.b[0])}%;left:${-100 * q.b[0] / (q.b[2] - q.b[0])}%;top:${-100 * q.b[1] / (q.b[3] - q.b[1])}%"></div>`;
+const realIds = n => shuffle(R.map(q => q.id)).slice(0, n);
 const mastered = ids => ids.filter(id => stats[id] && stats[id][2] === 1).length;
 
 /* ---------- sessions ---------- */
 function newSession(mode, title, ids, opt = {}) {
-  S = {mode, title, ids, perm: ids.map(id => shuffle(Q.get(id).o.map((_, i) => i))), ans: ids.map(() => null),
+  S = {mode, title, ids, perm: ids.map(id => Q.get(id).real ? [0, 1, 2, 3, 4] : shuffle(Q.get(id).o.map((_, i) => i))), ans: ids.map(() => null),
        idx: 0, instant: !!opt.instant, start: Date.now(), limit: opt.limit || 0, ticket: opt.ticket ?? null, done: false};
   persist(); location.hash = 'quiz'; route();
 }
@@ -378,13 +409,14 @@ function finish() {
     if (!S.instant && S.ans[k] === null) record(id, false);
   });
   S.score = score;
-  if (S.mode === 'exam') { exams.unshift({d: today(), s: score, n: S.ids.length, sec: Math.round((S.end - S.start) / 1000)}); exams = exams.slice(0, 30); save(K.exams, exams); }
+  if (S.mode === 'exam' || S.mode === 'rexam') { exams.unshift({d: today(), s: score, n: S.ids.length, sec: Math.round((S.end - S.start) / 1000), r: S.mode === 'rexam' ? 1 : 0}); exams = exams.slice(0, 30); save(K.exams, exams); }
   if (S.mode === 'ticket') { tbest[S.ticket] = Math.max(tbest[S.ticket] ?? 0, score); save(K.tickets, tbest); }
+  if (S.mode === 'card') { cbest[S.ticket] = Math.max(cbest[S.ticket] ?? 0, score); save(K.cards, cbest); }
   persist(); location.hash = 'result'; route();
 }
 
 /* ---------- views ---------- */
-const VIEWS = ['home', 'exam', 'tickets', 'topics', 'list', 'mistakes', 'signs', 'quiz', 'result'];
+const VIEWS = ['home', 'cards', 'exam', 'tickets', 'topics', 'list', 'mistakes', 'signs', 'quiz', 'result'];
 let listTopic = 0;
 
 function route() {
@@ -395,9 +427,10 @@ function route() {
   if (v === 'result' && (!S || !S.done)) v = 'home';
   $('boot').hidden = true;
   for (const x of VIEWS) $('v-' + x).hidden = x !== v;
-  const navv = {list: 'topics', quiz: S?.mode === 'exam' ? 'exam' : S?.mode === 'ticket' ? 'tickets' : S?.mode === 'mistakes' ? 'mistakes' : 'topics', result: S?.mode === 'exam' ? 'exam' : 'tickets'}[v] || v;
+  const sv = RMODES.includes(S?.mode) ? 'cards' : S?.mode === 'exam' ? 'exam' : S?.mode === 'ticket' ? 'tickets' : S?.mode === 'mistakes' ? 'mistakes' : 'topics';
+  const navv = {list: 'topics', quiz: sv, result: sv}[v] || v;
   document.querySelectorAll('#nav a').forEach(a => { if (a.getAttribute('href') === '#' + navv) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  ({home: drawHome, exam: drawExam, tickets: drawTickets, topics: drawTopics, list: drawList, mistakes: drawMistakes, signs: drawSigns, quiz: drawQuiz, result: drawResult})[v]();
+  ({home: drawHome, cards: drawCards, exam: drawExam, tickets: drawTickets, topics: drawTopics, list: drawList, mistakes: drawMistakes, signs: drawSigns, quiz: drawQuiz, result: drawResult})[v]();
   if (v !== 'quiz') clearInterval(timerId);
   window.scrollTo(0, 0);
 }
@@ -413,13 +446,17 @@ function drawHome() {
     const m = mastered(ids), p = ids.length ? Math.round(100 * m / ids.length) : 0;
     return `<div class="bar"><span>${esc(s.n)}</span><em>${m} / ${ids.length}</em><div class="tr"><i style="width:${p}%"></i></div></div>`;
   }).join('');
+  if (R.length) {
+    const m = mastered(R.map(q => q.id)), p = Math.round(100 * m / R.length);
+    $('p-bars').insertAdjacentHTML('beforeend', `<div class="bar"><span>Жинхэнэ карт</span><em>${m} / ${R.length}</em><div class="tr"><i style="width:${p}%"></i></div></div>`);
+  }
   const mis = mistakes().length;
   $('p-mis').innerHTML = mis ? `<a class="btn b" href="#mistakes">Алдаагаа давтах (${mis})</a>` : `<span class="muted">Алдаатай хариулт одоогоор алга.</span>`;
   const signs = ['3.1', '3.4', '2.1', '1.18', '4.1.а', '5.19.а', '3.5', '1.19', '2.27', '5.23'];
   $('road').innerHTML = signs.map(id => D.signs.find(s => s.id === id)).filter(Boolean).map(s => `<div class="post"><img src="signs/${esc(s.f)}" alt=""><i></i></div>`).join('');
   $('hist').innerHTML = exams.length ? exams.slice(0, 8).map(e => {
     const ok = e.n - e.s <= PASS_WRONG;
-    return `<li><span>${esc(e.d)}</span><span>${e.s} / ${e.n} · ${fmtTime(e.sec * 1000)}</span><span class="${ok ? 'pass' : 'fail'}">${ok ? 'Тэнцсэн' : 'Тэнцээгүй'}</span></li>`;
+    return `<li><span>${esc(e.d)}${e.r ? ' · Жинхэнэ карт' : ''}</span><span>${e.s} / ${e.n} · ${fmtTime(e.sec * 1000)}</span><span class="${ok ? 'pass' : 'fail'}">${ok ? 'Тэнцсэн' : 'Тэнцээгүй'}</span></li>`;
   }).join('') : '<li class="muted">Одоогоор шалгалт өгөөгүй байна.</li>';
 }
 
@@ -428,6 +465,18 @@ function drawExam() {
   if (S && !S.done && S.mode === 'exam') {
     $('exam-resume').innerHTML = 'Дуусаагүй шалгалт байна. <a href="#quiz">Үргэлжлүүлэх</a>';
   }
+}
+
+function drawCards() {
+  $('cinstant').checked = prefs.cinstant !== false;
+  $('r-note').textContent = R.length ? `${R.length} асуулт. Шалгалт: санамсаргүй 20 асуулт, 20 минут, 18+ зөв бол тэнцэнэ.` : 'Картын өгөгдөл олдсонгүй.';
+  const byCard = {};
+  for (const q of R) byCard[q.c] = (byCard[q.c] || 0) + 1;
+  $('cards').innerHTML = Object.keys(byCard).map(Number).sort((a, b) => a - b).map(c => {
+    const b = cbest[c], n = byCard[c];
+    const cls = b == null ? '' : (n - b <= PASS_WRONG ? 'ok' : 'bad');
+    return `<button class="tk ${cls}" type="button" data-c="${c}">Карт ${c}<small>${b == null ? n + ' асуулт' : 'Шилдэг: ' + b + '/' + n}</small></button>`;
+  }).join('');
 }
 
 function drawTickets() {
@@ -449,6 +498,10 @@ function drawTopics() {
 
 function reviewCard(id, chosen, showChoice) {
   const q = Q.get(id), ok = chosen === q.a;
+  if (q.real) {
+    const your = showChoice ? (chosen == null ? '<p class="fail">Хариулаагүй</p>' : ok ? '<p class="pass">Таны хариулт зөв</p>' : `<p class="fail">Таны хариулт: ${chosen + 1}</p>`) : '';
+    return `<article class="${showChoice && !ok ? 'bad' : ''}"><h4>Карт ${q.c}, ${q.n}-р асуулт</h4>${crop(q)}${your}<p class="pass">Зөв хариулт: ${q.a + 1}</p></article>`;
+  }
   const img = q.s ? `<img src="signs/${esc(q.s)}" alt="Замын тэмдэг" loading="lazy">` : '';
   const your = showChoice ? (chosen == null ? '<p class="fail">Хариулаагүй</p>' : ok ? '' : `<p class="fail">Таны хариулт: ${esc(q.o[chosen])}</p>`) : '';
   return `<article class="${showChoice && !ok ? 'bad' : ''}">${img}<h4>${esc(q.q)}</h4>${your}<p class="pass">Зөв хариулт: ${esc(q.o[q.a])}</p><p class="muted">${esc(q.e)} <b>(${esc(refText(q.r))})</b></p></article>`;
@@ -491,22 +544,29 @@ function drawQuiz() {
     if (S.ans[i] !== null) c = S.instant ? (S.ans[i] === Q.get(qid).a ? 'ok' : 'bad') : 'an';
     return `<button class="dot ${c} ${i === k ? 'on' : ''}" type="button" data-dot="${i}" aria-label="Асуулт ${i + 1}">${i + 1}</button>`;
   }).join('');
-  $('q-topic').textContent = D.topics[q.t];
-  const img = $('q-img');
+  $('q-topic').textContent = q.real ? `Карт ${q.c} · ${q.n}-р асуулт` : D.topics[q.t];
+  const img = $('q-img'), cr = $('q-crop');
   if (q.s) { img.src = 'signs/' + q.s; img.hidden = false; } else { img.hidden = true; img.removeAttribute('src'); }
-  $('q-text').textContent = q.q;
+  if (q.real) { if (cr.dataset.id !== q.id) { cr.innerHTML = crop(q); cr.dataset.id = q.id; } cr.hidden = false; } else { cr.hidden = true; cr.innerHTML = ''; cr.dataset.id = ''; }
+  const nx = Q.get(S.ids[k + 1]);
+  if (nx?.real) new Image().src = nx.u;
+  $('q-text').textContent = q.real ? 'Зурагт байгаа асуултын зөв хариултын дугаарыг сонгоно уу.' : q.q;
+  $('opts').classList.toggle('nums', !!q.real);
   const reveal = S.instant && answered;
   $('opts').innerHTML = S.perm[k].map((oi, j) => {
     let c = '';
     if (reveal) c = oi === q.a ? 'ok' : (oi === chosen ? 'bad' : '');
     else if (oi === chosen) c = 'sel';
+    if (q.real) return `<button class="opt ${c}" type="button" data-o="${oi}" ${reveal ? 'disabled' : ''} aria-label="Хариулт ${oi + 1}">${oi + 1}</button>`;
     return `<button class="opt ${c}" type="button" data-o="${oi}" ${reveal ? 'disabled' : ''}><span class="k">${LETTERS[j]}</span><span>${esc(q.o[oi])}</span></button>`;
   }).join('');
   const fb = $('fb');
   if (reveal) {
     const ok = chosen === q.a;
     fb.className = 'fb ' + (ok ? 'ok' : 'bad');
-    fb.innerHTML = `<b>${ok ? 'Зөв!' : 'Буруу. Зөв хариулт: ' + esc(q.o[q.a])}</b>${esc(q.e)}<small>${esc(refText(q.r))}</small>`;
+    fb.innerHTML = q.real
+      ? `<b>${ok ? 'Зөв!' : 'Буруу. Зөв хариулт: ' + (q.a + 1)}</b><small>Карт ${q.c}, ${q.n}-р асуулт · хариултын түлхүүр: bilguuntulga.com</small>`
+      : `<b>${ok ? 'Зөв!' : 'Буруу. Зөв хариулт: ' + esc(q.o[q.a])}</b>${esc(q.e)}<small>${esc(refText(q.r))}</small>`;
     fb.hidden = false;
   } else fb.hidden = true;
   const last = k === S.ids.length - 1;
@@ -535,7 +595,7 @@ function drawResult() {
   v.textContent = passed ? 'Тэнцлээ' : 'Тэнцсэнгүй';
   v.className = 'verdict ' + (passed ? 'pass' : 'fail');
   $('r-meta').textContent = `${S.title} · ${wrong} алдаа · ${fmtTime((S.end || Date.now()) - S.start)}`;
-  const again = S.mode === 'exam' ? '<button class="btn b" type="button" id="r-again">Шинэ шалгалт</button>' : S.mode === 'ticket' ? `<button class="btn b" type="button" id="r-again">Билет ${S.ticket}-ийг дахин</button>` : '<button class="btn b" type="button" id="r-again">Дахин давтах</button>';
+  const again = S.mode === 'rexam' ? '<button class="btn b" type="button" id="r-again">Шинэ 20 асуулт</button>' : S.mode === 'card' ? `<button class="btn b" type="button" id="r-again">Карт ${S.ticket}-ийг дахин</button>` : S.mode === 'rprac' ? '<button class="btn b" type="button" id="r-again">Дахиад 20 асуулт</button>' : S.mode === 'exam' ? '<button class="btn b" type="button" id="r-again">Шинэ шалгалт</button>' : S.mode === 'ticket' ? `<button class="btn b" type="button" id="r-again">Билет ${S.ticket}-ийг дахин</button>` : '<button class="btn b" type="button" id="r-again">Дахин давтах</button>';
   $('r-actions').innerHTML = again + (wrong ? '<a class="btn" href="#mistakes">Алдаагаа давтах</a>' : '') + '<a class="btn" href="#home">Нүүр хуудас</a>';
   const order = S.ids.map((id, k) => k).sort((a, b) => (S.ans[a] === Q.get(S.ids[a]).a) - (S.ans[b] === Q.get(S.ids[b]).a));
   $('r-list').innerHTML = order.map(k => reviewCard(S.ids[k], S.ans[k], true)).join('');
@@ -545,6 +605,19 @@ function drawResult() {
 addEventListener('hashchange', route);
 $('go-exam').addEventListener('click', () => newSession('exam', 'Шалгалт', examIds(), {limit: EXAM_MIN * 60000}));
 $('start-exam').addEventListener('click', () => newSession('exam', 'Шалгалт', examIds(), {limit: EXAM_MIN * 60000}));
+const startRexam = () => newSession('rexam', 'Жинхэнэ карт · шалгалт', realIds(EXAM_N), {limit: EXAM_MIN * 60000});
+const startRprac = () => newSession('rprac', 'Жинхэнэ карт · дадлага', realIds(EXAM_N), {instant: true});
+const startCard = (c, inst) => newSession('card', 'Карт ' + c, R.filter(q => q.c === c).map(q => q.id), {instant: inst, ticket: c});
+$('r-exam').addEventListener('click', startRexam);
+$('r-prac').addEventListener('click', startRprac);
+$('cinstant').addEventListener('change', e => { prefs.cinstant = e.target.checked; save(K.prefs, prefs); });
+$('cards').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) startCard(+b.dataset.c, prefs.cinstant !== false); });
+document.addEventListener('error', e => {
+  const im = e.target;
+  if (im.tagName === 'IMG' && im.parentElement?.classList.contains('crop')) {
+    im.parentElement.insertAdjacentHTML('beforeend', '<div class="miss">Зураг ачаалагдсангүй. Интернэт холболтоо шалгана уу. Энэ хэсэг GitHub дээрх хувилбарт ажиллана.</div>');
+  }
+}, true);
 $('instant').addEventListener('change', e => { prefs.instant = e.target.checked; save(K.prefs, prefs); });
 $('tickets').addEventListener('click', e => {
   const b = e.target.closest('[data-t]'); if (!b) return;
@@ -579,12 +652,15 @@ $('quit').addEventListener('click', () => {
 $('r-actions').addEventListener('click', e => {
   if (e.target.id !== 'r-again' || !S) return;
   if (S.mode === 'exam') newSession('exam', 'Шалгалт', examIds(), {limit: EXAM_MIN * 60000});
+  else if (S.mode === 'rexam') startRexam();
+  else if (S.mode === 'rprac') startRprac();
+  else if (S.mode === 'card') startCard(S.ticket, S.instant);
   else if (S.mode === 'ticket') newSession('ticket', S.title, D.tickets[S.ticket - 1], {instant: S.instant, ticket: S.ticket});
   else newSession(S.mode, S.title, shuffle(S.ids), {instant: true});
 });
 addEventListener('keydown', e => {
   if ($('v-quiz').hidden || !S || e.target.matches('input,textarea') || e.ctrlKey || e.metaKey || e.altKey) return;
-  const n = '1234'.indexOf(e.key);
+  const n = '12345'.indexOf(e.key);
   if (n >= 0 && n < S.perm[S.idx].length) { answer(S.perm[S.idx][n]); e.preventDefault(); }
   else if (e.key === 'ArrowRight' || (e.key === 'Enter' && S.ans[S.idx] !== null && !e.target.matches('button'))) { go(1); e.preventDefault(); }
   else if (e.key === 'ArrowLeft') { go(-1); e.preventDefault(); }
