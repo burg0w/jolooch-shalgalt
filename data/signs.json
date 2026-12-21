@@ -1,0 +1,2350 @@
+[
+ {
+  "id": "1.1",
+  "labels": [
+   "1.1"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Төмөр замын хаалттай гарам",
+  "individual": false,
+  "file": "s_1_1.webp",
+  "page": 23
+ },
+ {
+  "id": "1.2",
+  "labels": [
+   "1.2"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Төмөр замын хаалтгүй гарам",
+  "individual": false,
+  "file": "s_1_2.webp",
+  "page": 23
+ },
+ {
+  "id": "1.3.а",
+  "labels": [
+   "1.3.а"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Төмөр замын гарам",
+  "individual": false,
+  "file": "s_1_3_a.webp",
+  "page": 23
+ },
+ {
+  "id": "1.3.б",
+  "labels": [
+   "1.3.б"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Төмөр замын гарам",
+  "individual": false,
+  "file": "s_1_3_b.webp",
+  "page": 23
+ },
+ {
+  "id": "1.4.а–б",
+  "labels": [
+   "1.4.а",
+   "1.4.б"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Төмөр замын гарамд ойртоно",
+  "individual": false,
+  "file": "s_1_4_a_b.webp",
+  "page": 23
+ },
+ {
+  "id": "1.4.в–г",
+  "labels": [
+   "1.4.в",
+   "1.4.г"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Төмөр замын гарамд ойртоно",
+  "individual": false,
+  "file": "s_1_4_v_g.webp",
+  "page": 23
+ },
+ {
+  "id": "1.4.д–е",
+  "labels": [
+   "1.4.д",
+   "1.4.е"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Төмөр замын гарамд ойртоно",
+  "individual": false,
+  "file": "s_1_4_d_e.webp",
+  "page": 23
+ },
+ {
+  "id": "1.5",
+  "labels": [
+   "1.5"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Адил замын уулзвар",
+  "individual": false,
+  "file": "s_1_5.webp",
+  "page": 23
+ },
+ {
+  "id": "1.6",
+  "labels": [
+   "1.6"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Тойрох хөдөлгөөнтэй уулзвар",
+  "individual": false,
+  "file": "s_1_6.webp",
+  "page": 23
+ },
+ {
+  "id": "1.7",
+  "labels": [
+   "1.7"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Гэрэл дохионы зохицуулга",
+  "individual": false,
+  "file": "s_1_7.webp",
+  "page": 24
+ },
+ {
+  "id": "1.8.а",
+  "labels": [
+   "1.8.а"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Огцом эргэлт",
+  "individual": false,
+  "file": "s_1_8_a.webp",
+  "page": 24
+ },
+ {
+  "id": "1.8.б",
+  "labels": [
+   "1.8.б"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Огцом эргэлт",
+  "individual": false,
+  "file": "s_1_8_b.webp",
+  "page": 24
+ },
+ {
+  "id": "1.9.а",
+  "labels": [
+   "1.9.а"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Тахир зам",
+  "individual": false,
+  "file": "s_1_9_a.webp",
+  "page": 24
+ },
+ {
+  "id": "1.9.б",
+  "labels": [
+   "1.9.б"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Тахир зам",
+  "individual": false,
+  "file": "s_1_9_b.webp",
+  "page": 24
+ },
+ {
+  "id": "1.10",
+  "labels": [
+   "1.10"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Эгц уруу",
+  "individual": false,
+  "file": "s_1_10.webp",
+  "page": 24
+ },
+ {
+  "id": "1.11",
+  "labels": [
+   "1.11"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Огцом өгсүүр",
+  "individual": false,
+  "file": "s_1_11.webp",
+  "page": 24
+ },
+ {
+  "id": "1.12",
+  "labels": [
+   "1.12"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Халтиргаатай зам",
+  "individual": false,
+  "file": "s_1_12.webp",
+  "page": 24
+ },
+ {
+  "id": "1.13",
+  "labels": [
+   "1.13"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Тэгш биш зам",
+  "individual": false,
+  "file": "s_1_13.webp",
+  "page": 24
+ },
+ {
+  "id": "1.14",
+  "labels": [
+   "1.14"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Хайрга үсэрнэ",
+  "individual": false,
+  "file": "s_1_14.webp",
+  "page": 24
+ },
+ {
+  "id": "1.15.а",
+  "labels": [
+   "1.15.а"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Зам нарийсна",
+  "individual": false,
+  "file": "s_1_15_a.webp",
+  "page": 25
+ },
+ {
+  "id": "1.15.б",
+  "labels": [
+   "1.15.б"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Зам нарийсна",
+  "individual": false,
+  "file": "s_1_15_b.webp",
+  "page": 25
+ },
+ {
+  "id": "1.15.в",
+  "labels": [
+   "1.15.в"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Зам нарийсна",
+  "individual": false,
+  "file": "s_1_15_v.webp",
+  "page": 25
+ },
+ {
+  "id": "1.16",
+  "labels": [
+   "1.16"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Эсрэг хөдөлгөөн",
+  "individual": false,
+  "file": "s_1_16.webp",
+  "page": 25
+ },
+ {
+  "id": "1.17",
+  "labels": [
+   "1.17"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Хурд сааруулагч",
+  "individual": false,
+  "file": "s_1_17.webp",
+  "page": 25
+ },
+ {
+  "id": "1.18",
+  "labels": [
+   "1.18"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Явган хүний гарц",
+  "individual": false,
+  "file": "s_1_18.webp",
+  "page": 25
+ },
+ {
+  "id": "1.19",
+  "labels": [
+   "1.19"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Хүүхэд",
+  "individual": false,
+  "file": "s_1_19.webp",
+  "page": 25
+ },
+ {
+  "id": "1.20",
+  "labels": [
+   "1.20"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Унадаг дугуйн зам нийлнэ",
+  "individual": false,
+  "file": "s_1_20.webp",
+  "page": 25
+ },
+ {
+  "id": "1.21",
+  "labels": [
+   "1.21"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Засварын ажил",
+  "individual": false,
+  "file": "s_1_21.webp",
+  "page": 25
+ },
+ {
+  "id": "1.22",
+  "labels": [
+   "1.22"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Мал тууж гарах газар",
+  "individual": false,
+  "file": "s_1_22.webp",
+  "page": 25
+ },
+ {
+  "id": "1.23",
+  "labels": [
+   "1.23"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Ан амьтан",
+  "individual": false,
+  "file": "s_1_23.webp",
+  "page": 26
+ },
+ {
+  "id": "1.24",
+  "labels": [
+   "1.24"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Чулууны нурангитай",
+  "individual": false,
+  "file": "s_1_24.webp",
+  "page": 26
+ },
+ {
+  "id": "1.25",
+  "labels": [
+   "1.25"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Хажуугийн салхитай",
+  "individual": false,
+  "file": "s_1_25.webp",
+  "page": 26
+ },
+ {
+  "id": "1.26",
+  "labels": [
+   "1.26"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Онгоц доогуур ниснэ",
+  "individual": false,
+  "file": "s_1_26.webp",
+  "page": 26
+ },
+ {
+  "id": "1.27",
+  "labels": [
+   "1.27"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Хонгил",
+  "individual": false,
+  "file": "s_1_27.webp",
+  "page": 26
+ },
+ {
+  "id": "1.28",
+  "labels": [
+   "1.28"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Бусад аюултай газар",
+  "individual": false,
+  "file": "s_1_28.webp",
+  "page": 26
+ },
+ {
+  "id": "1.29.а",
+  "labels": [
+   "1.29.а"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Эргэх чиг",
+  "individual": false,
+  "file": "s_1_29_a.webp",
+  "page": 26
+ },
+ {
+  "id": "1.29.б",
+  "labels": [
+   "1.29.б"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Эргэх чиг",
+  "individual": false,
+  "file": "s_1_29_b.webp",
+  "page": 26
+ },
+ {
+  "id": "1.29.в",
+  "labels": [
+   "1.29.в"
+  ],
+  "group": "Анхааруулах тэмдэг",
+  "name": "Эргэх чиг",
+  "individual": false,
+  "file": "s_1_29_v.webp",
+  "page": 26
+ },
+ {
+  "id": "2.1",
+  "labels": [
+   "2.1"
+  ],
+  "group": "Хориглох тэмдэг",
+  "name": "Орох хориотой",
+  "individual": false,
+  "file": "s_2_1.webp",
+  "page": 27
+ },
+ {
+  "id": "2.2",
+  "labels": [
+   "2.2"
+  ],
+  "group": "Хориглох тэмдэг",
+  "name": "Хөдөлгөөн хориотой",
+  "individual": false,
+  "file": "s_2_2.webp",
+  "page": 27
+ },
+ {
+  "id": "2.3",
+  "labels": [
+   "2.3"
+  ],
+  "group": "Хориглох тэмдэг",
+  "name": "Механикжсан тээврийн хэрэгслийн хөдөлгөөн хориотой",
+  "individual": false,
+  "file": "s_2_3.webp",
+  "page": 27
+ },
+ {
+  "id": "2.4",
+  "labels": [
+   "2.4"
+  ],
+  "group": "Хориглох тэмдэг",
+  "name": "Ачааны автомашины хөдөлгөөн хориотой",
+  "individual": false,
+  "file": "s_2_4.webp",
+  "page": 27
+ },
+ {
+  "id": "2.5",
+  "labels": [
+   "2.5"
+  ],
+  "group": "Хориглох тэмдэг",
+  "name": "Мотоциклын хөдөлгөөн хориотой",
+  "individual": false,
+  "file": "s_2_5.webp",
+  "page": 27
+ },
+ {
+  "id": "2.6",
+  "labels": [
+   "2.6"
+  ],
+  "group": "Хориглох тэмдэг",
+  "name": "Тракторын хөдөлгөөн хориотой",
+  "individual": false,
+  "file": "s_2_6.webp",
+  "page": 27
+ },
+ {
+  "id": "2.7",
+  "labels": [
+   "2.7"
+  ],
+  "group": "Хориглох тэмдэг",
+  "name": "Чиргүүлтэй тээврийн хэрэгслийн хөдөлгөөн хориотой",
+  "individual": false,
+  "file": "s_2_7.webp",
+  "page": 27
+ },
+ {
+  "id": "2.8",
+  "labels": [
+   "2.8"
+  ],
+  "group": "Хориглох тэмдэг",
+  "name": "Ердийн хөсгийн хөдөлгөөн хориотой",
+  "individual": false,
+  "file": "s_2_8.webp",
+  "page": 27
+ },
+ {
+  "id": "2.9",
+  "labels": [
+   "2.9"
+  ],
+  "group": "Хориглох тэмдэг",
+  "name": "Унадаг дугуйн хөдөлгөөн хориотой",
+  "individual": false,
+  "file": "s_2_9.webp",
+  "page": 27
+ },
+ {
+  "id": "2.10",
+  "labels": [
+   "2.10"
+  ],
+  "group": "Хориглох тэмдэг",
+  "name": "Явган зорчигчийн хөдөлгөөн хориотой",
+  "individual": false,
+  "file": "s_2_10.webp",
+  "page": 27
+ },
+ {
+  "id": "2.11",
+  "labels": [
+   "2.11"
+  ],
+  "group": "Хориглох тэмдэг",
+  "name": "Жингийн хязгаарлал",
+  "individual": false,
+  "file": "s_2_11.webp",
+  "page": 28
+ },
+ {
+  "id": "2.12",
+  "labels": [
+   "2.12"
+  ],
+  "group": "Хориглох тэмдэг",
+  "name": "Тэнхлэгийн ачааллын хязгаарлал",
+  "individual": false,
+  "file": "s_2_12.webp",
+  "page": 28
+ },
+ {
+  "id": "2.13",
+  "labels": [
+   "2.13"
+  ],
+  "group": "Хориглох тэмдэг",
+  "name": "Өндрийн хязгаарлал",
+  "individual": false,
+  "file": "s_2_13.webp",
+  "page": 28
+ },
+ {
+  "id": "2.14",
+  "labels": [
+   "2.14"
+  ],
+  "group": "Хориглох тэмдэг",
+  "name": "Өргөний хязгаарлал",
+  "individual": false,
+  "file": "s_2_14.webp",
+  "page": 28
+ },
+ {
+  "id": "2.15",
+  "labels": [
+   "2.15"
+  ],
+  "group": "Хориглох тэмдэг",
+  "name": "Уртын хязгаарлал",
+  "individual": false,
+  "file": "s_2_15.webp",
+  "page": 28
+ },
+ {
+  "id": "2.16",
+  "labels": [
+   "2.16"
+  ],
+  "group": "Хориглох тэмдэг",
+  "name": "Хоорондын зайн доод хязгаарлал",
+  "individual": false,
+  "file": "s_2_16.webp",
+  "page": 28
+ },
+ {
+  "id": "2.17",
+  "labels": [
+   "2.17"
+  ],
+  "group": "Хориглох тэмдэг",
+  "name": "Гааль",
+  "individual": false,
+  "file": "s_2_17.webp",
+  "page": 28
+ },
+ {
+  "id": "2.18.а",
+  "labels": [
+   "2.18.а"
+  ],
+  "group": "Хориглох тэмдэг",
+  "name": "Баруун гар тийш эргэх хориотой",
+  "individual": false,
+  "file": "s_2_18_a.webp",
+  "page": 28
+ },
+ {
+  "id": "2.18.б",
+  "labels": [
+   "2.18.б"
+  ],
+  "group": "Хориглох тэмдэг",
+  "name": "Зүүн гар тийш эргэх хориотой",
+  "individual": false,
+  "file": "s_2_18_b.webp",
+  "page": 28
+ },
+ {
+  "id": "2.19",
+  "labels": [
+   "2.19"
+  ],
+  "group": "Хориглох тэмдэг",
+  "name": "Буцаж эргэх хориотой",
+  "individual": false,
+  "file": "s_2_19.webp",
+  "page": 28
+ },
+ {
+  "id": "2.20",
+  "labels": [
+   "2.20"
+  ],
+  "group": "Хориглох тэмдэг",
+  "name": "Гүйцэж түрүүлэх хориотой",
+  "individual": false,
+  "file": "s_2_20.webp",
+  "page": 29
+ },
+ {
+  "id": "2.21",
+  "labels": [
+   "2.21"
+  ],
+  "group": "Хориглох тэмдэг",
+  "name": "Гүйцэж түрүүлэх хорионы төгсгөл",
+  "individual": false,
+  "file": "s_2_21.webp",
+  "page": 29
+ },
+ {
+  "id": "2.22",
+  "labels": [
+   "2.22"
+  ],
+  "group": "Хориглох тэмдэг",
+  "name": "Ачааны автомашинаар гүйцэж түрүүлэх хориотой",
+  "individual": false,
+  "file": "s_2_22.webp",
+  "page": 29
+ },
+ {
+  "id": "2.23",
+  "labels": [
+   "2.23"
+  ],
+  "group": "Хориглох тэмдэг",
+  "name": "Ачааны автомашинаар гүйцэж түрүүлэх хорионы төгсгөл",
+  "individual": false,
+  "file": "s_2_23.webp",
+  "page": 29
+ },
+ {
+  "id": "2.24",
+  "labels": [
+   "2.24"
+  ],
+  "group": "Хориглох тэмдэг",
+  "name": "Хурдны дээд хязгаарлал",
+  "individual": false,
+  "file": "s_2_24.webp",
+  "page": 29
+ },
+ {
+  "id": "2.25",
+  "labels": [
+   "2.25"
+  ],
+  "group": "Хориглох тэмдэг",
+  "name": "Хурдны дээд хязгаарлалын төгсгөл",
+  "individual": false,
+  "file": "s_2_25.webp",
+  "page": 29
+ },
+ {
+  "id": "2.26",
+  "labels": [
+   "2.26"
+  ],
+  "group": "Хориглох тэмдэг",
+  "name": "Дуут дохио хориотой",
+  "individual": false,
+  "file": "s_2_26.webp",
+  "page": 29
+ },
+ {
+  "id": "2.27",
+  "labels": [
+   "2.27"
+  ],
+  "group": "Хориглох тэмдэг",
+  "name": "Түр зогсох хориотой",
+  "individual": false,
+  "file": "s_2_27.webp",
+  "page": 29
+ },
+ {
+  "id": "2.28",
+  "labels": [
+   "2.28"
+  ],
+  "group": "Хориглох тэмдэг",
+  "name": "Удаан зогсох хориотой",
+  "individual": false,
+  "file": "s_2_28.webp",
+  "page": 29
+ },
+ {
+  "id": "2.29",
+  "labels": [
+   "2.29"
+  ],
+  "group": "Хориглох тэмдэг",
+  "name": "Бүх хорионы төгсгөл",
+  "individual": false,
+  "file": "s_2_29.webp",
+  "page": 29
+ },
+ {
+  "id": "3.1",
+  "labels": [
+   "3.1"
+  ],
+  "group": "Дарааллын тэмдэг",
+  "name": "Гол зам",
+  "individual": false,
+  "file": "s_3_1.webp",
+  "page": 30
+ },
+ {
+  "id": "3.2",
+  "labels": [
+   "3.2"
+  ],
+  "group": "Дарааллын тэмдэг",
+  "name": "Гол замын төгсгөл",
+  "individual": false,
+  "file": "s_3_2.webp",
+  "page": 30
+ },
+ {
+  "id": "3.3.а",
+  "labels": [
+   "3.3.а"
+  ],
+  "group": "Дарааллын тэмдэг",
+  "name": "Туслах зам нийлнэ",
+  "individual": false,
+  "file": "s_3_3_a.webp",
+  "page": 30
+ },
+ {
+  "id": "3.3.б",
+  "labels": [
+   "3.3.б"
+  ],
+  "group": "Дарааллын тэмдэг",
+  "name": "Туслах зам нийлнэ",
+  "individual": false,
+  "file": "s_3_3_b.webp",
+  "page": 30
+ },
+ {
+  "id": "3.3.в",
+  "labels": [
+   "3.3.в"
+  ],
+  "group": "Дарааллын тэмдэг",
+  "name": "Туслах зам нийлнэ",
+  "individual": false,
+  "file": "s_3_3_v.webp",
+  "page": 30
+ },
+ {
+  "id": "3.4",
+  "labels": [
+   "3.4"
+  ],
+  "group": "Дарааллын тэмдэг",
+  "name": "Зам тавьж өгнө",
+  "individual": false,
+  "file": "s_3_4.webp",
+  "page": 30
+ },
+ {
+  "id": "3.5",
+  "labels": [
+   "3.5"
+  ],
+  "group": "Дарааллын тэмдэг",
+  "name": "Зогсохгүй явах хориотой",
+  "individual": false,
+  "file": "s_3_5.webp",
+  "page": 30
+ },
+ {
+  "id": "3.6",
+  "labels": [
+   "3.6"
+  ],
+  "group": "Дарааллын тэмдэг",
+  "name": "Сөрөг хөдөлгөөнд зам тавьж өгнө",
+  "individual": false,
+  "file": "s_3_6.webp",
+  "page": 30
+ },
+ {
+  "id": "3.7",
+  "labels": [
+   "3.7"
+  ],
+  "group": "Дарааллын тэмдэг",
+  "name": "Сөрөг хөдөлгөөнд давуу эрхтэй",
+  "individual": false,
+  "file": "s_3_7.webp",
+  "page": 30
+ },
+ {
+  "id": "4.1.а",
+  "labels": [
+   "4.1.а"
+  ],
+  "group": "Заах тэмдэг",
+  "name": "Чигээрээ явна",
+  "individual": false,
+  "file": "s_4_1_a.webp",
+  "page": 31
+ },
+ {
+  "id": "4.1.б",
+  "labels": [
+   "4.1.б"
+  ],
+  "group": "Заах тэмдэг",
+  "name": "Баруун гар тийш явна",
+  "individual": false,
+  "file": "s_4_1_b.webp",
+  "page": 31
+ },
+ {
+  "id": "4.1.в",
+  "labels": [
+   "4.1.в"
+  ],
+  "group": "Заах тэмдэг",
+  "name": "Зүүн гар тийш явна",
+  "individual": false,
+  "file": "s_4_1_v.webp",
+  "page": 31
+ },
+ {
+  "id": "4.1.г",
+  "labels": [
+   "4.1.г"
+  ],
+  "group": "Заах тэмдэг",
+  "name": "Чигээрээ буюу баруун гар явна",
+  "individual": false,
+  "file": "s_4_1_g.webp",
+  "page": 31
+ },
+ {
+  "id": "4.1.д",
+  "labels": [
+   "4.1.д"
+  ],
+  "group": "Заах тэмдэг",
+  "name": "Чигээрээ буюу зүүн гар тийш явна",
+  "individual": false,
+  "file": "s_4_1_d.webp",
+  "page": 31
+ },
+ {
+  "id": "4.1.е",
+  "labels": [
+   "4.1.е"
+  ],
+  "group": "Заах тэмдэг",
+  "name": "Баруун буюу зүүн гар тийш явна",
+  "individual": false,
+  "file": "s_4_1_e.webp",
+  "page": 31
+ },
+ {
+  "id": "4.2.а",
+  "labels": [
+   "4.2.а"
+  ],
+  "group": "Заах тэмдэг",
+  "name": "Саадыг баруун гар талаар тойрч гарна",
+  "individual": false,
+  "file": "s_4_2_a.webp",
+  "page": 31
+ },
+ {
+  "id": "4.2.б",
+  "labels": [
+   "4.2.б"
+  ],
+  "group": "Заах тэмдэг",
+  "name": "Саадыг зүүн гар талаар тойрч гарна",
+  "individual": false,
+  "file": "s_4_2_b.webp",
+  "page": 31
+ },
+ {
+  "id": "4.2.в",
+  "labels": [
+   "4.2.в"
+  ],
+  "group": "Заах тэмдэг",
+  "name": "Саадыг баруун буюу зүүн гар талаар тойрч гарна",
+  "individual": false,
+  "file": "s_4_2_v.webp",
+  "page": 31
+ },
+ {
+  "id": "4.3",
+  "labels": [
+   "4.3"
+  ],
+  "group": "Заах тэмдэг",
+  "name": "Тойрох хөдөлгөөн",
+  "individual": false,
+  "file": "s_4_3.webp",
+  "page": 31
+ },
+ {
+  "id": "4.4",
+  "labels": [
+   "4.4"
+  ],
+  "group": "Заах тэмдэг",
+  "name": "Унадаг дугуйн зам",
+  "individual": false,
+  "file": "s_4_4.webp",
+  "page": 32
+ },
+ {
+  "id": "4.5",
+  "labels": [
+   "4.5"
+  ],
+  "group": "Заах тэмдэг",
+  "name": "Явган хүний зам",
+  "individual": false,
+  "file": "s_4_5.webp",
+  "page": 32
+ },
+ {
+  "id": "4.6",
+  "labels": [
+   "4.6"
+  ],
+  "group": "Заах тэмдэг",
+  "name": "Хурдны доод хязгаарлал",
+  "individual": false,
+  "file": "s_4_6.webp",
+  "page": 32
+ },
+ {
+  "id": "4.7",
+  "labels": [
+   "4.7"
+  ],
+  "group": "Заах тэмдэг",
+  "name": "Хурдны доод хязгаарлалын төгсгөл",
+  "individual": false,
+  "file": "s_4_7.webp",
+  "page": 32
+ },
+ {
+  "id": "5.1",
+  "labels": [
+   "5.1"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Тууш зам",
+  "individual": false,
+  "file": "s_5_1.webp",
+  "page": 33
+ },
+ {
+  "id": "5.2",
+  "labels": [
+   "5.2"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Тууш замын төгсгөл",
+  "individual": false,
+  "file": "s_5_2.webp",
+  "page": 33
+ },
+ {
+  "id": "5.3",
+  "labels": [
+   "5.3"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Суурин газрын эхлэл",
+  "individual": true,
+  "file": "s_5_3.webp",
+  "page": 33
+ },
+ {
+  "id": "5.4",
+  "labels": [
+   "5.4"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Суурин газрын төгсгөл",
+  "individual": true,
+  "file": "s_5_4.webp",
+  "page": 33
+ },
+ {
+  "id": "5.5",
+  "labels": [
+   "5.5"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Суурин газрын эхлэл",
+  "individual": true,
+  "file": "s_5_5.webp",
+  "page": 33
+ },
+ {
+  "id": "5.6",
+  "labels": [
+   "5.6"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Суурин газрын төгсгөл",
+  "individual": true,
+  "file": "s_5_6.webp",
+  "page": 33
+ },
+ {
+  "id": "5.7",
+  "labels": [
+   "5.7"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Нэг чигийн хөдөлгөөн",
+  "individual": false,
+  "file": "s_5_7.webp",
+  "page": 33
+ },
+ {
+  "id": "5.8",
+  "labels": [
+   "5.8"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Нэг чигийн хөдөлгөөний төгсгөл",
+  "individual": false,
+  "file": "s_5_8.webp",
+  "page": 33
+ },
+ {
+  "id": "5.9.а",
+  "labels": [
+   "5.9.а"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Зүүнээс баруун гар тийш нэг чигийн хөдөлгөөнтэй",
+  "individual": false,
+  "file": "s_5_9_a.webp",
+  "page": 33
+ },
+ {
+  "id": "5.9.б",
+  "labels": [
+   "5.9.б"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Баруунаас зүүн гар тийш нэг чигийн хөдөлгөөнтэй",
+  "individual": false,
+  "file": "s_5_9_b.webp",
+  "page": 33
+ },
+ {
+  "id": "5.10.а",
+  "labels": [
+   "5.10.а"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Эгнээнээс явах хөдөлгөөний чиг",
+  "individual": false,
+  "file": "s_5_10_a.webp",
+  "page": 33
+ },
+ {
+  "id": "5.10.б",
+  "labels": [
+   "5.10.б"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Эгнээнээс явах хөдөлгөөний чиг",
+  "individual": false,
+  "file": "s_5_10_b.webp",
+  "page": 34
+ },
+ {
+  "id": "5.11.а",
+  "labels": [
+   "5.11.а"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Эгнээгээр явах хөдөлгөөний чиг",
+  "individual": false,
+  "file": "s_5_11_a.webp",
+  "page": 34
+ },
+ {
+  "id": "5.11.б",
+  "labels": [
+   "5.11.б"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Эгнээгээр явах хөдөлгөөний чиг",
+  "individual": false,
+  "file": "s_5_11_b.webp",
+  "page": 34
+ },
+ {
+  "id": "5.12.а",
+  "labels": [
+   "5.12.а"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Эгнээний эхлэл",
+  "individual": false,
+  "file": "s_5_12_a.webp",
+  "page": 34
+ },
+ {
+  "id": "5.12.б",
+  "labels": [
+   "5.12.б"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Эгнээний эхлэл",
+  "individual": false,
+  "file": "s_5_12_b.webp",
+  "page": 35
+ },
+ {
+  "id": "5.13.а",
+  "labels": [
+   "5.13.а"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Эгнээний төгсгөл",
+  "individual": false,
+  "file": "s_5_13_a.webp",
+  "page": 35
+ },
+ {
+  "id": "5.13.б",
+  "labels": [
+   "5.13.б"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Эгнээний төгсгөл",
+  "individual": false,
+  "file": "s_5_13_b.webp",
+  "page": 35
+ },
+ {
+  "id": "5.14",
+  "labels": [
+   "5.14"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Чиглэлийн тээврийн хэрэгслийн эгнээ",
+  "individual": false,
+  "file": "s_5_14.webp",
+  "page": 35
+ },
+ {
+  "id": "5.15",
+  "labels": [
+   "5.15"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Хөдөлгөөний бүдүүвч",
+  "individual": false,
+  "file": "s_5_15.webp",
+  "page": 35
+ },
+ {
+  "id": "5.16",
+  "labels": [
+   "5.16"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Буцаж эргэх газар",
+  "individual": false,
+  "file": "s_5_16.webp",
+  "page": 35
+ },
+ {
+  "id": "5.17",
+  "labels": [
+   "5.17"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Зогсоол",
+  "individual": false,
+  "file": "s_5_17.webp",
+  "page": 35
+ },
+ {
+  "id": "5.18",
+  "labels": [
+   "5.18"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Хурд сааруулагч",
+  "individual": false,
+  "file": "s_5_18.webp",
+  "page": 35
+ },
+ {
+  "id": "5.19.а",
+  "labels": [
+   "5.19.а"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Явган хүний гарц",
+  "individual": false,
+  "file": "s_5_19_a.webp",
+  "page": 36
+ },
+ {
+  "id": "5.19.б",
+  "labels": [
+   "5.19.б"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Явган хүний гарц",
+  "individual": false,
+  "file": "s_5_19_b.webp",
+  "page": 36
+ },
+ {
+  "id": "5.20.а",
+  "labels": [
+   "5.20.а"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Явган хүний гарам",
+  "individual": false,
+  "file": "s_5_20_a.webp",
+  "page": 36
+ },
+ {
+  "id": "5.20.б",
+  "labels": [
+   "5.20.б"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Явган хүний гарам",
+  "individual": false,
+  "file": "s_5_20_b.webp",
+  "page": 36
+ },
+ {
+  "id": "5.20.в",
+  "labels": [
+   "5.20.в"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Явган хүний гарам",
+  "individual": false,
+  "file": "s_5_20_v.webp",
+  "page": 36
+ },
+ {
+  "id": "5.20.г",
+  "labels": [
+   "5.20.г"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Явган хүний гарам",
+  "individual": false,
+  "file": "s_5_20_g.webp",
+  "page": 36
+ },
+ {
+  "id": "5.21",
+  "labels": [
+   "5.21"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Чиглэлийн тээврийн хэрэгслийн буудал",
+  "individual": false,
+  "file": "s_5_21.webp",
+  "page": 36
+ },
+ {
+  "id": "5.22",
+  "labels": [
+   "5.22"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Таксийн зогсоол",
+  "individual": false,
+  "file": "s_5_22.webp",
+  "page": 36
+ },
+ {
+  "id": "5.23",
+  "labels": [
+   "5.23"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Хороолол",
+  "individual": false,
+  "file": "s_5_23.webp",
+  "page": 36
+ },
+ {
+  "id": "5.24",
+  "labels": [
+   "5.24"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Хорооллын төгсгөл",
+  "individual": false,
+  "file": "s_5_24.webp",
+  "page": 36
+ },
+ {
+  "id": "5.25",
+  "labels": [
+   "5.25"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Сургууль орчмын бүс",
+  "individual": false,
+  "file": "s_5_25.webp",
+  "page": 37
+ },
+ {
+  "id": "5.26",
+  "labels": [
+   "5.26"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Сургууль орчмын бүсийн төгсгөл",
+  "individual": false,
+  "file": "s_5_26.webp",
+  "page": 37
+ },
+ {
+  "id": "5.27",
+  "labels": [
+   "5.27"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Хурдны ерөнхий дээд хязгаарлал",
+  "individual": false,
+  "file": "s_5_27.webp",
+  "page": 37
+ },
+ {
+  "id": "5.28",
+  "labels": [
+   "5.28"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Тохиромжтой хурд",
+  "individual": false,
+  "file": "s_5_28.webp",
+  "page": 37
+ },
+ {
+  "id": "5.29",
+  "labels": [
+   "5.29"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Ослын зогсолтын зурвас",
+  "individual": false,
+  "file": "s_5_29.webp",
+  "page": 37
+ },
+ {
+  "id": "5.30.а",
+  "labels": [
+   "5.30.а"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Мухар зам",
+  "individual": false,
+  "file": "s_5_30_a.webp",
+  "page": 37
+ },
+ {
+  "id": "5.30.б",
+  "labels": [
+   "5.30.б"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Мухар зам",
+  "individual": false,
+  "file": "s_5_30_b.webp",
+  "page": 37
+ },
+ {
+  "id": "5.30.в",
+  "labels": [
+   "5.30.в"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Мухар зам",
+  "individual": false,
+  "file": "s_5_30_v.webp",
+  "page": 37
+ },
+ {
+  "id": "5.31.а",
+  "labels": [
+   "5.31.а"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Ачааны автомашины хөдөлгөөний тохиромжтой чиг",
+  "individual": false,
+  "file": "s_5_31_a.webp",
+  "page": 37
+ },
+ {
+  "id": "5.31.б",
+  "labels": [
+   "5.31.б"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Ачааны автомашины хөдөлгөөний тохиромжтой чиг",
+  "individual": false,
+  "file": "s_5_31_b.webp",
+  "page": 37
+ },
+ {
+  "id": "5.31.в",
+  "labels": [
+   "5.31.в"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Ачааны автомашины хөдөлгөөний тохиромжтой чиг",
+  "individual": false,
+  "file": "s_5_31_v.webp",
+  "page": 37
+ },
+ {
+  "id": "5.32",
+  "labels": [
+   "5.32"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Зогс-шугам",
+  "individual": false,
+  "file": "s_5_32.webp",
+  "page": 38
+ },
+ {
+  "id": "5.33.а",
+  "labels": [
+   "5.33.а"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Чигийн урьдчилсан заалт",
+  "individual": true,
+  "file": "s_5_33_a.webp",
+  "page": 38
+ },
+ {
+  "id": "5.33.б",
+  "labels": [
+   "5.33.б"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Чигийн урьдчилсан заалт",
+  "individual": true,
+  "file": "s_5_33_b.webp",
+  "page": 38
+ },
+ {
+  "id": "5.34.а",
+  "labels": [
+   "5.34.а"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Чигийн заалт",
+  "individual": true,
+  "file": "s_5_34_a.webp",
+  "page": 38
+ },
+ {
+  "id": "5.34.б",
+  "labels": [
+   "5.34.б"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Чигийн заалт",
+  "individual": true,
+  "file": "s_5_34_b.webp",
+  "page": 38
+ },
+ {
+  "id": "5.35",
+  "labels": [
+   "5.35"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Объектын нэр",
+  "individual": true,
+  "file": "s_5_35.webp",
+  "page": 38
+ },
+ {
+  "id": "5.36",
+  "labels": [
+   "5.36"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Зайн заалт",
+  "individual": true,
+  "file": "s_5_36.webp",
+  "page": 38
+ },
+ {
+  "id": "5.37",
+  "labels": [
+   "5.37"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Километрийн заалт",
+  "individual": false,
+  "file": "s_5_37.webp",
+  "page": 38
+ },
+ {
+  "id": "5.38.а",
+  "labels": [
+   "5.38.а"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Чиглэлийн дугаар",
+  "individual": false,
+  "file": "s_5_38_a.webp",
+  "page": 38
+ },
+ {
+  "id": "5.38.б",
+  "labels": [
+   "5.38.б"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Чиглэлийн дугаар",
+  "individual": false,
+  "file": "s_5_38_b.webp",
+  "page": 38
+ },
+ {
+  "id": "5.39",
+  "labels": [
+   "5.39"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Тойрч гарах бүдүүвч",
+  "individual": true,
+  "file": "s_5_39.webp",
+  "page": 39
+ },
+ {
+  "id": "5.40.а",
+  "labels": [
+   "5.40.а"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Тойрч гарах чиг",
+  "individual": false,
+  "file": "s_5_40_a.webp",
+  "page": 39
+ },
+ {
+  "id": "5.40.б",
+  "labels": [
+   "5.40.б"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Тойрч гарах чиг",
+  "individual": false,
+  "file": "s_5_40_b.webp",
+  "page": 39
+ },
+ {
+  "id": "5.40.в",
+  "labels": [
+   "5.40.в"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Тойрч гарах чиг",
+  "individual": false,
+  "file": "s_5_40_v.webp",
+  "page": 39
+ },
+ {
+  "id": "5.41.а",
+  "labels": [
+   "5.41.а"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Эсрэг талын зорчих хэсгээр тойрч гарах заалт",
+  "individual": false,
+  "file": "s_5_41_a.webp",
+  "page": 39
+ },
+ {
+  "id": "5.41.б",
+  "labels": [
+   "5.41.б"
+  ],
+  "group": "Мэдээлэх тэмдэг",
+  "name": "Эсрэг талын зорчих хэсгээр тойрч гарах заалт",
+  "individual": false,
+  "file": "s_5_41_b.webp",
+  "page": 39
+ },
+ {
+  "id": "6.1",
+  "labels": [
+   "6.1"
+  ],
+  "group": "Үйлчилгээний тэмдэг",
+  "name": "Эмнэлгийн тусламжийн байр",
+  "individual": false,
+  "file": "s_6_1.webp",
+  "page": 40
+ },
+ {
+  "id": "6.2",
+  "labels": [
+   "6.2"
+  ],
+  "group": "Үйлчилгээний тэмдэг",
+  "name": "Хүн эмнэлэг",
+  "individual": false,
+  "file": "s_6_2.webp",
+  "page": 40
+ },
+ {
+  "id": "6.3",
+  "labels": [
+   "6.3"
+  ],
+  "group": "Үйлчилгээний тэмдэг",
+  "name": "Шатахуун түгээгүүр",
+  "individual": false,
+  "file": "s_6_3.webp",
+  "page": 40
+ },
+ {
+  "id": "6.4",
+  "labels": [
+   "6.4"
+  ],
+  "group": "Үйлчилгээний тэмдэг",
+  "name": "Техникийн үйлчилгээний газар",
+  "individual": false,
+  "file": "s_6_4.webp",
+  "page": 40
+ },
+ {
+  "id": "6.5",
+  "labels": [
+   "6.5"
+  ],
+  "group": "Үйлчилгээний тэмдэг",
+  "name": "Автомашины угаалга",
+  "individual": false,
+  "file": "s_6_5.webp",
+  "page": 40
+ },
+ {
+  "id": "6.6",
+  "labels": [
+   "6.6"
+  ],
+  "group": "Үйлчилгээний тэмдэг",
+  "name": "Телефон",
+  "individual": false,
+  "file": "s_6_6.webp",
+  "page": 40
+ },
+ {
+  "id": "6.7",
+  "labels": [
+   "6.7"
+  ],
+  "group": "Үйлчилгээний тэмдэг",
+  "name": "Хоолны газар",
+  "individual": false,
+  "file": "s_6_7.webp",
+  "page": 40
+ },
+ {
+  "id": "6.8",
+  "labels": [
+   "6.8"
+  ],
+  "group": "Үйлчилгээний тэмдэг",
+  "name": "Худаг ус",
+  "individual": false,
+  "file": "s_6_8.webp",
+  "page": 40
+ },
+ {
+  "id": "6.9",
+  "labels": [
+   "6.9"
+  ],
+  "group": "Үйлчилгээний тэмдэг",
+  "name": "Зочид буудал",
+  "individual": false,
+  "file": "s_6_9.webp",
+  "page": 41
+ },
+ {
+  "id": "6.10",
+  "labels": [
+   "6.10"
+  ],
+  "group": "Үйлчилгээний тэмдэг",
+  "name": "Жуулчны байр",
+  "individual": false,
+  "file": "s_6_10.webp",
+  "page": 41
+ },
+ {
+  "id": "6.11",
+  "labels": [
+   "6.11"
+  ],
+  "group": "Үйлчилгээний тэмдэг",
+  "name": "Хот айл",
+  "individual": false,
+  "file": "s_6_11.webp",
+  "page": 41
+ },
+ {
+  "id": "6.12",
+  "labels": [
+   "6.12"
+  ],
+  "group": "Үйлчилгээний тэмдэг",
+  "name": "Амрах газар",
+  "individual": false,
+  "file": "s_6_12.webp",
+  "page": 41
+ },
+ {
+  "id": "6.13",
+  "labels": [
+   "6.13"
+  ],
+  "group": "Үйлчилгээний тэмдэг",
+  "name": "Дулаан гарааш",
+  "individual": false,
+  "file": "s_6_13.webp",
+  "page": 41
+ },
+ {
+  "id": "6.14",
+  "labels": [
+   "6.14"
+  ],
+  "group": "Үйлчилгээний тэмдэг",
+  "name": "Бие засах газар",
+  "individual": false,
+  "file": "s_6_14.webp",
+  "page": 41
+ },
+ {
+  "id": "6.15",
+  "labels": [
+   "6.15"
+  ],
+  "group": "Үйлчилгээний тэмдэг",
+  "name": "Гал унтраагуур",
+  "individual": false,
+  "file": "s_6_15.webp",
+  "page": 41
+ },
+ {
+  "id": "6.16",
+  "labels": [
+   "6.16"
+  ],
+  "group": "Үйлчилгээний тэмдэг",
+  "name": "Цагдаагийн хяналтын цэг",
+  "individual": false,
+  "file": "s_6_16.webp",
+  "page": 41
+ },
+ {
+  "id": "7.1.а",
+  "labels": [
+   "7.1.а"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Объект хүртэлх зай",
+  "individual": false,
+  "file": "s_7_1_a.webp",
+  "page": 42
+ },
+ {
+  "id": "7.1.б",
+  "labels": [
+   "7.1.б"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Объект хүртэлх зай",
+  "individual": false,
+  "file": "s_7_1_b.webp",
+  "page": 42
+ },
+ {
+  "id": "7.1.в",
+  "labels": [
+   "7.1.в"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Объект хүртэлх зай",
+  "individual": false,
+  "file": "s_7_1_v.webp",
+  "page": 42
+ },
+ {
+  "id": "7.1.г",
+  "labels": [
+   "7.1.г"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Объект хүртэлх зай",
+  "individual": false,
+  "file": "s_7_1_g.webp",
+  "page": 42
+ },
+ {
+  "id": "7.2.а",
+  "labels": [
+   "7.2.а"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Үйлчлэх хүрээ",
+  "individual": false,
+  "file": "s_7_2_a.webp",
+  "page": 42
+ },
+ {
+  "id": "7.2.б–г",
+  "labels": [
+   "7.2.б",
+   "7.2.в",
+   "7.2.г"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Үйлчлэх хүрээ",
+  "individual": false,
+  "file": "s_7_2_b_g.webp",
+  "page": 42
+ },
+ {
+  "id": "7.2.д",
+  "labels": [
+   "7.2.д"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Үйлчлэх хүрээ",
+  "individual": false,
+  "file": "s_7_2_d.webp",
+  "page": 42
+ },
+ {
+  "id": "7.2.е",
+  "labels": [
+   "7.2.е"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Үйлчлэх хүрээ",
+  "individual": false,
+  "file": "s_7_2_e.webp",
+  "page": 42
+ },
+ {
+  "id": "7.3.а",
+  "labels": [
+   "7.3.а"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Үйлчлэх чиг",
+  "individual": false,
+  "file": "s_7_3_a.webp",
+  "page": 42
+ },
+ {
+  "id": "7.3.б",
+  "labels": [
+   "7.3.б"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Үйлчлэх чиг",
+  "individual": false,
+  "file": "s_7_3_b.webp",
+  "page": 42
+ },
+ {
+  "id": "7.3.в",
+  "labels": [
+   "7.3.в"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Үйлчлэх чиг",
+  "individual": false,
+  "file": "s_7_3_v.webp",
+  "page": 42
+ },
+ {
+  "id": "7.4.а",
+  "labels": [
+   "7.4.а"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Тээврийн хэрэгслийн төрөл",
+  "individual": false,
+  "file": "s_7_4_a.webp",
+  "page": 42
+ },
+ {
+  "id": "7.4.б",
+  "labels": [
+   "7.4.б"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Тээврийн хэрэгслийн төрөл",
+  "individual": false,
+  "file": "s_7_4_b.webp",
+  "page": 42
+ },
+ {
+  "id": "7.4.в",
+  "labels": [
+   "7.4.в"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Тээврийн хэрэгслийн төрөл",
+  "individual": false,
+  "file": "s_7_4_v.webp",
+  "page": 42
+ },
+ {
+  "id": "7.4.г",
+  "labels": [
+   "7.4.г"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Тээврийн хэрэгслийн төрөл",
+  "individual": false,
+  "file": "s_7_4_g.webp",
+  "page": 42
+ },
+ {
+  "id": "7.4.д",
+  "labels": [
+   "7.4.д"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Тээврийн хэрэгслийн төрөл",
+  "individual": false,
+  "file": "s_7_4_d.webp",
+  "page": 42
+ },
+ {
+  "id": "7.4.е",
+  "labels": [
+   "7.4.е"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Тээврийн хэрэгслийн төрөл",
+  "individual": false,
+  "file": "s_7_4_e.webp",
+  "page": 42
+ },
+ {
+  "id": "7.4.ж",
+  "labels": [
+   "7.4.ж"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Тээврийн хэрэгслийн төрөл",
+  "individual": false,
+  "file": "s_7_4_zh.webp",
+  "page": 42
+ },
+ {
+  "id": "7.5.а",
+  "labels": [
+   "7.5.а"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Үйлчлэх хугацаа",
+  "individual": false,
+  "file": "s_7_5_a.webp",
+  "page": 43
+ },
+ {
+  "id": "7.5.б",
+  "labels": [
+   "7.5.б"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Үйлчлэх хугацаа",
+  "individual": false,
+  "file": "s_7_5_b.webp",
+  "page": 43
+ },
+ {
+  "id": "7.5.в",
+  "labels": [
+   "7.5.в"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Үйлчлэх хугацаа",
+  "individual": false,
+  "file": "s_7_5_v.webp",
+  "page": 43
+ },
+ {
+  "id": "7.5.г",
+  "labels": [
+   "7.5.г"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Үйлчлэх хугацаа",
+  "individual": false,
+  "file": "s_7_5_g.webp",
+  "page": 43
+ },
+ {
+  "id": "7.5.д",
+  "labels": [
+   "7.5.д"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Үйлчлэх хугацаа",
+  "individual": false,
+  "file": "s_7_5_d.webp",
+  "page": 43
+ },
+ {
+  "id": "7.5.е",
+  "labels": [
+   "7.5.е"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Үйлчлэх хугацаа",
+  "individual": false,
+  "file": "s_7_5_e.webp",
+  "page": 43
+ },
+ {
+  "id": "7.5.ж",
+  "labels": [
+   "7.5.ж"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Үйлчлэх хугацаа",
+  "individual": false,
+  "file": "s_7_5_zh.webp",
+  "page": 43
+ },
+ {
+  "id": "7.6.а",
+  "labels": [
+   "7.6.а"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Тээврийн хэрэгслийг зогсоолд тавих хэлбэр",
+  "individual": false,
+  "file": "s_7_6_a.webp",
+  "page": 43
+ },
+ {
+  "id": "7.6.б",
+  "labels": [
+   "7.6.б"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Тээврийн хэрэгслийг зогсоолд тавих хэлбэр",
+  "individual": false,
+  "file": "s_7_6_b.webp",
+  "page": 43
+ },
+ {
+  "id": "7.6.в",
+  "labels": [
+   "7.6.в"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Тээврийн хэрэгслийг зогсоолд тавих хэлбэр",
+  "individual": false,
+  "file": "s_7_6_v.webp",
+  "page": 43
+ },
+ {
+  "id": "7.6.г",
+  "labels": [
+   "7.6.г"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Тээврийн хэрэгслийг зогсоолд тавих хэлбэр",
+  "individual": false,
+  "file": "s_7_6_g.webp",
+  "page": 43
+ },
+ {
+  "id": "7.6.д",
+  "labels": [
+   "7.6.д"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Тээврийн хэрэгслийг зогсоолд тавих хэлбэр",
+  "individual": false,
+  "file": "s_7_6_d.webp",
+  "page": 43
+ },
+ {
+  "id": "7.6.е",
+  "labels": [
+   "7.6.е"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Тээврийн хэрэгслийг зогсоолд тавих хэлбэр",
+  "individual": false,
+  "file": "s_7_6_e.webp",
+  "page": 43
+ },
+ {
+  "id": "7.6.ж",
+  "labels": [
+   "7.6.ж"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Тээврийн хэрэгслийг зогсоолд тавих хэлбэр",
+  "individual": false,
+  "file": "s_7_6_zh.webp",
+  "page": 43
+ },
+ {
+  "id": "7.6.з",
+  "labels": [
+   "7.6.з"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Тээврийн хэрэгслийг зогсоолд тавих хэлбэр",
+  "individual": false,
+  "file": "s_7_6_z.webp",
+  "page": 43
+ },
+ {
+  "id": "7.6.и",
+  "labels": [
+   "7.6.и"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Тээврийн хэрэгслийг зогсоолд тавих хэлбэр",
+  "individual": false,
+  "file": "s_7_6_i.webp",
+  "page": 43
+ },
+ {
+  "id": "7.7",
+  "labels": [
+   "7.7"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Хөдөлгүүрийг унтрааж зогсоох",
+  "individual": false,
+  "file": "s_7_7.webp",
+  "page": 44
+ },
+ {
+  "id": "7.8",
+  "labels": [
+   "7.8"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Төлбөртэй үйлчилгээ",
+  "individual": false,
+  "file": "s_7_8.webp",
+  "page": 44
+ },
+ {
+  "id": "7.9",
+  "labels": [
+   "7.9"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Удаан зогсохыг зөвшөөрөх хугацаа",
+  "individual": false,
+  "file": "s_7_9.webp",
+  "page": 44
+ },
+ {
+  "id": "7.10",
+  "labels": [
+   "7.10"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Тээврийн хэрэгслийг шилжүүлэн журамлах сануулга",
+  "individual": false,
+  "file": "s_7_10.webp",
+  "page": 44
+ },
+ {
+  "id": "7.11",
+  "labels": [
+   "7.11"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Автомашинд үзлэг хийх газар",
+  "individual": false,
+  "file": "s_7_11.webp",
+  "page": 44
+ },
+ {
+  "id": "7.12",
+  "labels": [
+   "7.12"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Бүх жингийн хязгаарлал",
+  "individual": false,
+  "file": "s_7_12.webp",
+  "page": 44
+ },
+ {
+  "id": "7.13",
+  "labels": [
+   "7.13"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Гол замын чиг",
+  "individual": false,
+  "file": "s_7_13.webp",
+  "page": 44
+ },
+ {
+  "id": "7.14",
+  "labels": [
+   "7.14"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Эгнээ",
+  "individual": false,
+  "file": "s_7_14.webp",
+  "page": 44
+ },
+ {
+  "id": "7.15",
+  "labels": [
+   "7.15"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Тулгуур эрхтний бэрхшээлтэй хүн",
+  "individual": false,
+  "file": "s_7_15.webp",
+  "page": 44
+ },
+ {
+  "id": "7.16",
+  "labels": [
+   "7.16"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Хараагүй хүн",
+  "individual": false,
+  "file": "s_7_16.webp",
+  "page": 44
+ },
+ {
+  "id": "7.17.а",
+  "labels": [
+   "7.17.а"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Зорчих хэсгийн гадаргуугийн байдал",
+  "individual": false,
+  "file": "s_7_17_a.webp",
+  "page": 44
+ },
+ {
+  "id": "7.17.б",
+  "labels": [
+   "7.17.б"
+  ],
+  "group": "Нэмэлт тэмдэг",
+  "name": "Зорчих хэсгийн гадаргуугийн байдал",
+  "individual": false,
+  "file": "s_7_17_b.webp",
+  "page": 44
+ }
+]
