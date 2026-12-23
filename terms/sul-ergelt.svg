@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 110">
+<path d="M55.2 10.3A61 61 0 0 1 104.8 10.3L92.2 38.6A30 30 0 0 0 67.8 38.6Z" fill="#F2B300" fill-opacity="0.3"/>
+<g fill="none" stroke="#2B3440" stroke-width="12"><circle cx="80" cy="66" r="36"/><path d="M46 71H114M80 71V101"/></g>
+<g fill="none" stroke="#3A4049" stroke-width="5"><circle cx="80" cy="66" r="36"/><path d="M48 71H112M80 71V100"/></g>
+<rect x="64" y="56" width="32" height="26" rx="10" fill="#3A4049" stroke="#2B3440" stroke-width="3"/>
+<g fill="none" stroke="#E53935" stroke-width="1.8"><rect x="77" y="24.5" width="6" height="11" rx="2" transform="rotate(-20 80 66)"/><rect x="77" y="24.5" width="6" height="11" rx="2" transform="rotate(20 80 66)"/></g>
+<rect x="77" y="24" width="6" height="12" rx="2" fill="#E53935"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M64.2 17.5A51 51 0 0 1 95.8 17.5M87.4 20.7L95.8 17.5L90.8 10M69.2 10L64.2 17.5L72.6 20.7" stroke="#2B3440" stroke-width="7.5"/><path d="M64.2 17.5A51 51 0 0 1 95.8 17.5M87.4 20.7L95.8 17.5L90.8 10M69.2 10L64.2 17.5L72.6 20.7" stroke="#F2B300" stroke-width="3.5"/></g>
+</svg>

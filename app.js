@@ -18,8 +18,8 @@ const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); re
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
 /* ---------- data ---------- */
-const UC = [['#58cc02', '#58a700'], ['#1cb0f6', '#1899d6'], ['#ce82ff', '#a568cc'], ['#ff9600', '#e08600'],
-  ['#00b8a3', '#00917f'], ['#ff6fae', '#d9558e'], ['#3a7bd5', '#2c61ad']];
+// Categories look like road information signs: blue while open, green once done, grey while locked.
+const UC = [['var(--blue)', 'var(--blue-d)']];
 const DECO = ['s_5_5', 's_2_5', 's_3_5', 's_6_16', 's_2_1', 's_5_14', 's_1_7', 's_1_28', 's_5_16', 's_4_1_a', 's_2_24', 's_2_20',
   's_2_28', 's_3_1', 's_5_19_a', 's_1_1', 's_1_27', 's_5_23', 's_5_1', 's_2_4', 's_5_21', 's_6_4', 's_1_17', 's_6_1', 's_4_4'];
 const UNITS = D.units.map((u, i) => ({...u, i, ids: [], c: UC[i % UC.length]}));
@@ -29,6 +29,9 @@ for (const r of D.real) { Q.set(r.id, {...r, real: true, a: r.a - 1}); UNITS[r.u
 for (const u of UNITS) u.nodes = Math.max(1, Math.min(MAX_NODES, Math.ceil(u.ids.length / PER_NODE)));
 const TEXT_IDS = D.questions.map(q => q.id), REAL_IDS = D.real.map(r => r.id), ALL = [...Q.keys()];
 const CARDS = [...new Set(D.real.map(r => r.c))].sort((a, b) => a - b);
+// Glossary: q.tm lists the terms a question uses, q.tw where they stand in its text, q.df marks a definition question.
+const TERMS = D.terms || [], TERM = new Map(TERMS.map(t => [t.id, t])), TERM_Q = new Map();
+for (const q of Q.values()) for (const k of q.tm || []) { const id = TERMS[k].id; if (!TERM_Q.has(id)) TERM_Q.set(id, []); TERM_Q.get(id).push(q.id); }
 
 /* ---------- saved state ---------- */
 let stats, exams, tbest, cbest, prog, seen, meta, prefs;
@@ -84,6 +87,11 @@ function ask({title, text = '', yes, no = 'Болих', mood = 'sad'}) {
 /* ---------- icons ---------- */
 const svg = (body, vb = '0 0 24 24', cls = 'ico') => `<svg class="${cls}" viewBox="${vb}" aria-hidden="true">${body}</svg>`;
 const IC = {
+  sun: svg('<circle cx="12" cy="12" r="4.4" fill="currentColor"/><path d="M12 2.4v2.6M12 19v2.6M2.4 12H5M19 12h2.6M5.2 5.2l1.9 1.9M16.9 16.9l1.9 1.9M5.2 18.8l1.9-1.9M16.9 7.1l1.9-1.9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'),
+  road: svg('<path fill="currentColor" d="M9 3h2.1l-1 18H3.6zM12.9 3H15l5.4 18h-6.5z"/><path d="M12 3.6v2.6M12 9.4v3M12 15.8v3.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>'),
+  wheel: svg('<circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="12" cy="12.6" r="2.6" fill="currentColor"/><path d="M3.8 11.2c2.7-.9 5.4-1.3 8.2-1.3s5.5.4 8.2 1.3M12 15.2v5.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>'),
+  gauge: svg('<path d="M3.6 17.4a8.4 8.4 0 1 1 16.8 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M12 17.2l4-5.4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.9" fill="currentColor"/>'),
+  tol: svg('<path fill="currentColor" d="M5 4.6A2.6 2.6 0 0 1 7.6 2H19v15.4H7.6A2.6 2.6 0 0 0 5 20z"/><path d="M5 19.4A2.6 2.6 0 0 1 7.6 17H19v4.6H7.6A2.6 2.6 0 0 1 5 19.4z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.4 6.6h6M9.4 10h4" stroke="var(--bg)" stroke-width="1.9" stroke-linecap="round"/>'),
   star: svg('<path fill="currentColor" d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/>'),
   check: svg('<path d="M5 12.6l4.4 4.4L19.2 7.4" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>'),
   lock: svg('<rect x="5" y="10.5" width="14" height="10" rx="2.6" fill="currentColor"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5" fill="none" stroke="currentColor" stroke-width="2.6"/>'),
@@ -103,6 +111,23 @@ const IC = {
   chart: svg('<rect x="3.5" y="12" width="4.4" height="8.5" rx="1.4" fill="currentColor" opacity=".6"/><rect x="9.8" y="7" width="4.4" height="13.5" rx="1.4" fill="currentColor"/><rect x="16.1" y="3.5" width="4.4" height="17" rx="1.4" fill="currentColor" opacity=".8"/>'),
   sign: svg('<path fill="currentColor" d="M12 2.6 22 20H2z"/><path fill="#fff" d="M12 7.2 18.3 18H5.7z"/><path d="M12 10.4v3.8M12 16v.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>')
 };
+
+/* ---------- roadside art: the path is a road across the steppe ---------- */
+const ART = {
+  ger: '<svg viewBox="0 0 80 58" aria-hidden="true"><ellipse cx="40" cy="54" rx="38" ry="3.5" fill="#b8d08a"/><path d="M6 31Q40 3 74 31Z" fill="#fff" stroke="#cdbe9f" stroke-width="2"/><path d="M15 22Q40 8 65 22" fill="none" stroke="#c8102e" stroke-width="2.5"/><rect x="10" y="30" width="60" height="23" fill="#fbf8f1" stroke="#cdbe9f" stroke-width="2"/><path d="M10 37H70" stroke="#1d5fb4" stroke-width="3"/><rect x="34" y="36" width="12" height="17" fill="#e2762b" stroke="#b3561a" stroke-width="1.5"/><path d="M40 36V53" stroke="#b3561a" stroke-width="1.2"/><circle cx="40" cy="9" r="3.5" fill="#c8102e"/></svg>',
+  mountains: '<svg viewBox="0 0 140 60" aria-hidden="true"><path d="M0 60L34 18L52 34L78 6L110 44L124 32L140 50V60Z" fill="#d5dee8"/><path d="M78 6L70 17L78 14L84 21L90 14Z" fill="#fff"/><path d="M34 18L28 27L34 24L41 31Z" fill="#fff"/></svg>',
+  trees: '<svg viewBox="0 0 64 52" aria-hidden="true"><path d="M18 4L30 36H6Z" fill="#6fa040"/><path d="M18 14L28 42H8Z" fill="#5c8f33"/><rect x="16" y="40" width="4" height="10" fill="#8b5a2b"/><path d="M46 12L56 38H36Z" fill="#6fa040"/><path d="M46 20L54 44H38Z" fill="#5c8f33"/><rect x="44" y="42" width="4" height="8" fill="#8b5a2b"/></svg>',
+  post: '<svg viewBox="0 0 30 60" aria-hidden="true"><rect x="13.5" y="22" width="3" height="36" fill="#8e97a3"/><path d="M15 2L29 26H1Z" fill="#fff" stroke="#c8102e" stroke-width="3" stroke-linejoin="round"/><path d="M15 9V18" stroke="#1f2633" stroke-width="2.6" stroke-linecap="round"/><circle cx="15" cy="21.5" r="1.6" fill="#1f2633"/></svg>',
+  km: n => `<svg viewBox="0 0 24 46" aria-hidden="true"><rect x="1" y="1" width="22" height="44" rx="3" fill="#fff" stroke="#c9bfa9" stroke-width="1.4"/><path d="M1 4a3 3 0 0 1 3-3h16a3 3 0 0 1 3 3v8H1z" fill="#c8102e"/><text x="12" y="30" text-anchor="middle" font-size="11" font-weight="900" fill="#1f2633" font-family="Nunito,Arial,sans-serif">${n}</text></svg>`
+};
+const SCENES = [['ger', 96], ['mountains', 150], ['trees', 72], ['km', 28], ['post', 36]];
+// The category test is an ovoo, the stone cairn travellers stop at.
+function ovoo(st) {
+  const c = st === 'lock' ? ['#b7bec8', '#9aa3ae', '#c9cfd7', '#8e97a3', '#aeb6c0', '#c3c9d1'] : ['#9aa3ad', '#7e8894', '#b5bcc5', '#8b5a2b', '#2f7dd3', '#7fb8f0'];
+  return `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M31 6h3l1 32h-5z" fill="${c[3]}"/><path d="M34 9q11 2 17 10q-9-3-17-3z" fill="${c[4]}"/><path d="M34 17q9 3 13 10q-7-4-13-4z" fill="${c[5]}"/><path d="M6 58q3-14 13-17q4-9 13-9q10 0 14 8q11 3 12 18z" fill="${c[0]}"/><ellipse cx="20" cy="50" rx="8" ry="5" fill="${c[1]}"/><ellipse cx="34" cy="46" rx="9" ry="6" fill="${c[2]}"/><ellipse cx="46" cy="52" rx="8" ry="5" fill="${c[1]}"/><ellipse cx="30" cy="38" rx="7" ry="4.5" fill="${c[1]}"/><path d="M4 58h56" stroke="${c[1]}" stroke-width="3" stroke-linecap="round"/></svg>`;
+}
+// A traffic light for the answer feedback: red on top for wrong, green below for right.
+const light = ok => `<svg class="tl" viewBox="0 0 24 58" aria-hidden="true"><rect x="2" y="2" width="20" height="54" rx="7" fill="#2b3440"/><circle cx="12" cy="14" r="6.2" fill="${ok ? '#4a5361' : '#ff4d5e'}"/><circle cx="12" cy="29" r="6.2" fill="#4a5361"/><circle cx="12" cy="44" r="6.2" fill="${ok ? '#4cd964' : '#4a5361'}"/></svg>`;
 
 /* ---------- Аажим, the turtle ---------- */
 let uid = 0;
@@ -144,12 +169,12 @@ function turtle(mood = 'happy', cls = '', head = false) {
   const smile = `<path d="M86 95 Q100 107 114 95" fill="none" stroke="${ink}" stroke-width="4" stroke-linecap="round"/>`;
   let extra = '', top = '';
   if (mood === 'cheer') {
-    const conf = [[22, 34, 20, '#ffc800'], [172, 26, -24, '#1cb0f6'], [10, 92, 40, '#ff4b4b'], [186, 86, -10, '#ce82ff'], [44, 8, -30, '#58cc02'], [150, 4, 16, '#ff9600'], [178, 140, 30, '#ffc800'], [16, 146, -18, '#1cb0f6']];
+    const conf = [[22, 34, 20, '#f2b300'], [172, 26, -24, '#1d5fb4'], [10, 92, 40, '#c8102e'], [186, 86, -10, '#7fb8f0'], [44, 8, -30, '#3e9b3a'], [150, 4, 16, '#e07b00'], [178, 140, 30, '#f2b300'], [16, 146, -18, '#1d5fb4']];
     top = conf.map(([x, y, r, f]) => `<rect x="${x}" y="${y}" width="11" height="6" rx="2" fill="${f}" transform="rotate(${r} ${x} ${y})"/>`).join('');
   }
   if (mood === 'sad') top = `<path d="M63 79 Q58 88 63 93 Q68 88 63 79Z" fill="#5bc0f8" stroke="#2f9bd6" stroke-width="1.2"/>`;
-  if (mood === 'sleep') top = `<text x="146" y="40" font-size="20" font-weight="900" fill="#1cb0f6" font-family="Nunito,Arial">z</text><text x="160" y="22" font-size="27" font-weight="900" fill="#1cb0f6" font-family="Nunito,Arial">Z</text>`;
-  if (mood === 'think') top = `<text x="148" y="40" font-size="34" font-weight="900" fill="#1cb0f6" font-family="Nunito,Arial">?</text>`;
+  if (mood === 'sleep') top = `<text x="146" y="40" font-size="20" font-weight="900" fill="#1d5fb4" font-family="Nunito,Arial">z</text><text x="160" y="22" font-size="27" font-weight="900" fill="#1d5fb4" font-family="Nunito,Arial">Z</text>`;
+  if (mood === 'think') top = `<text x="148" y="40" font-size="34" font-weight="900" fill="#1d5fb4" font-family="Nunito,Arial">?</text>`;
   if (mood === 'serious') {
     top = `<g fill="rgba(200,235,255,.25)" stroke="#1d2b36" stroke-width="4"><rect x="61" y="46" width="38" height="36" rx="11"/><rect x="101" y="46" width="38" height="36" rx="11"/></g><path d="M99 60 Q100 57 101 60 M61 60 L52 55 M139 60 L148 55" stroke="#1d2b36" stroke-width="4" fill="none" stroke-linecap="round"/>` +
       `<path d="M50 40 C50 4 150 4 150 40 Z" fill="#26476b" stroke="#16304b" stroke-width="3"/><rect x="47" y="33" width="106" height="11" rx="5" fill="#16304b"/><path d="M58 43 Q100 56 142 43 L138 49 Q100 61 62 49 Z" fill="#0e2236"/><circle cx="100" cy="22" r="7" fill="#ffc800" stroke="#c99a00" stroke-width="2"/>`;
@@ -376,28 +401,52 @@ function reviewItem(id, chosen, show) {
   const q = Q.get(id), ok = chosen === q.a, bad = show && !ok, unit = `<span class="tag info">${esc(UNITS[q.u].s)}</span>`;
   if (q.real) {
     const your = show ? (chosen == null ? '<p class="no">Хариулаагүй</p>' : ok ? '<p class="ok">Таны хариулт зөв</p>' : `<p class="no">Таны хариулт: ${chosen + 1}</p>`) : '';
-    return `<article class="${bad ? 'bad' : ''}"><h4>Карт ${q.c}, ${q.n}-р асуулт ${unit}</h4>${cropHTML(q, true)}${your}<p class="ok">Зөв хариулт: ${q.a + 1}${q.fx ? ' <span class="small">(эх сурвалжийн түлхүүрт алдаатай байсныг дүрмээр зассан)</span>' : ''}</p>${q.e ? `<p class="ex">${esc(q.e)} (${esc(refText(q.r))})</p>` : ''}</article>`;
+    return `<article class="${bad ? 'bad' : ''}"><h4>Карт ${q.c}, ${q.n}-р асуулт ${unit}</h4>${cropHTML(q, true)}${your}<p class="ok">Зөв хариулт: ${q.a + 1}${q.fx ? ' <span class="small">(эх сурвалжийн түлхүүрт алдаатай байсныг дүрмээр зассан)</span>' : ''}</p>${q.e ? `<p class="ex">${esc(q.e)} (${esc(refText(q.r))})</p>` : ''}${q.tm ? `<div class="tchips">${chipsHTML(q, true)}</div>` : ''}</article>`;
   }
   const your = show ? (chosen == null ? '<p class="no">Хариулаагүй</p>' : ok ? '' : `<p class="no">Таны хариулт: ${esc(q.o[chosen])}</p>`) : '';
-  return `<article class="${bad ? 'bad' : ''}">${q.s ? `<img class="sg" src="signs/${esc(q.s)}" alt="" loading="lazy">` : ''}<h4>${esc(q.q)}</h4>${your}<p class="ok">Зөв хариулт: ${esc(q.o[q.a])}</p><p class="ex">${esc(q.e)} (${esc(refText(q.r))})</p></article>`;
+  return `<article class="${bad ? 'bad' : ''}">${q.s ? `<img class="sg" src="signs/${esc(q.s)}" alt="" loading="lazy">` : ''}<h4>${esc(q.q)}</h4>${your}<p class="ok">Зөв хариулт: ${esc(q.o[q.a])}</p><p class="ex">${esc(q.e)} (${esc(refText(q.r))})</p>${q.tm ? `<div class="tchips">${chipsHTML(q, true)}</div>` : ''}</article>`;
 }
 const ring = (p, color = 'var(--green)') => `<svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" style="stroke:var(--lock)" stroke-width="9"/>${p > 0 ? `<circle cx="32" cy="32" r="26" fill="none" style="stroke:${color}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(p / 100 * 163.36).toFixed(1)} 163.36" transform="rotate(-90 32 32)"/>` : ''}<text x="32" y="37" text-anchor="middle" font-size="15" font-weight="900" fill="currentColor">${p}%</text></svg>`;
+const roadBar = (p, inner = '') => `<div class="rbar" role="progressbar" aria-label="Явц" aria-valuenow="${p}"><i${inner ? ' id="lbar"' : ''} style="width:${p}%"></i><span class="rmark"${inner ? ' id="lmark"' : ''} style="left:${p}%">${turtle('happy', '', true)}</span></div>`;
+// The question text with its hard words as buttons that open the glossary sheet.
+function stemHTML(q, linked) {
+  if (!linked || !q.tw) return esc(q.q);
+  let h = '', at = 0;
+  for (const [a, b, k] of q.tw) { h += esc(q.q.slice(at, a)) + `<button class="term" type="button" data-act="term" data-id="${esc(TERMS[k].id)}">${esc(q.q.slice(a, b))}</button>`; at = b; }
+  return h + esc(q.q.slice(at));
+}
+const chipsHTML = (q, show) => show && q.tm?.length ? `<span>Үгийн тайлбар:</span>${q.tm.map(k => `<button class="tchip" type="button" data-act="term" data-id="${esc(TERMS[k].id)}"><img src="terms/${esc(TERMS[k].id)}.svg" alt="">${esc(TERMS[k].n)}</button>`).join('')}` : '';
+function openTerm(id) {
+  const t = TERM.get(id);
+  if (!t) return;
+  $$('dialog.tsheet').forEach(d => d.close());
+  const n = (TERM_Q.get(id) || []).length, inLesson = document.body.classList.contains('focus');
+  const dlg = document.createElement('dialog');
+  dlg.className = 'tsheet';
+  dlg.setAttribute('aria-label', t.n);
+  dlg.innerHTML = `<div class="in"><div class="pic"><img src="terms/${esc(t.id)}.svg" alt="${esc(t.n)}"></div><span class="tag info">${esc(D.termGroups[t.g])}</span><h3>${esc(t.n)}</h3><p>${esc(t.d)}</p>${n ? `<p class="small">${n} асуултад гардаг.</p>` : ''}
+    <div class="acts">${!inLesson && n ? `<button class="btn" type="button" data-act="tpractice" data-id="${esc(t.id)}">Энэ үгтэй асуултууд (${Math.min(n, LESSON_N * 2)})</button>` : ''}<button class="btn white" type="button" data-act="tclose">Ойлголоо</button></div></div>`;
+  dlg.addEventListener('close', () => dlg.remove());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  document.body.append(dlg);
+  dlg.showModal();
+}
 const qPreview = q => q.real ? `Карт ${q.c}, ${q.n}-р асуулт · ${UNITS[q.u].s}` : q.q;
 
 /* ---------- chrome: sidebar, top bar, right rail ---------- */
-const NAV = [['path', 'Зам', IC.path, '#58cc02'], ['exam', 'Шалгалт', IC.exam, '#3d5a80'], ['cards', 'Карт', IC.card, '#1cb0f6'], ['status', 'Статус', IC.chart, '#ce82ff'], ['signs', 'Тэмдэг', IC.sign, '#ff4b4b']];
+const NAV = [['path', 'Зам', IC.road, 'var(--blue)'], ['exam', 'Шалгалт', IC.exam, 'var(--ink)'], ['cards', 'Карт', IC.card, 'var(--red)'], ['signs', 'Тэмдэг', IC.sign, 'var(--orange)'], ['tol', 'Толь', IC.tol, 'var(--yellow-d)'], ['status', 'Статус', IC.chart, 'var(--green)']];
 function pills() {
   const st = streakNow(), lit = meta.last === dayKey();
-  return `<div class="stats"><a class="pill ${lit ? 'fire' : ''}" href="#status" title="Дараалсан өдөр">${IC.flame}${st}</a><a class="pill xp" href="#status" title="Нийт XP">${IC.bolt}${meta.xp}</a><a class="pill goal" href="#status" title="Өнөөдрийн зорилго">${IC.target}${Math.min(todayXP(), GOAL)}/${GOAL}</a></div>`;
+  return `<div class="stats"><a class="pill sun ${lit ? 'lit' : ''}" href="#status" title="Дараалсан өдөр">${IC.sun}${st}</a><a class="pill km" href="#status" title="Нийт явсан зам">${IC.road}${meta.xp} км</a><a class="pill goal" href="#status" title="Өнөөдрийн зорилго, км">${IC.target}${Math.min(todayXP(), GOAL)}/${GOAL}</a></div>`;
 }
 function chrome(r) {
   const links = NAV.map(([k, n, ic, col]) => `<a href="#${k}" ${k === r ? 'aria-current="page"' : ''}><span style="color:${col};display:contents">${ic}</span>${n}</a>`).join('');
-  $('#side').innerHTML = `<a class="brand" href="#path">${turtle('happy', '', true)}<span>Жолооны шалгалт<small>Аажимтай хамт</small></span></a><nav class="nav" aria-label="Цэс">${links}</nav><p class="foot">Таны явц энэ хөтөч дээр хадгалагдана.</p>`;
-  $('#mtop').innerHTML = `<a class="brand" href="#path">${turtle('happy', '', true)}<span>Жолооны шалгалт</span></a>${pills()}`;
+  $('#side').innerHTML = `<a class="brand" href="#path"><span class="bico">${turtle('happy', '', true)}</span><span>Жолооны шалгалт<small>Аажимтай хамт</small></span></a><nav class="nav" aria-label="Цэс">${links}</nav><p class="foot">Таны явц энэ хөтөч дээр хадгалагдана.</p>`;
+  $('#mtop').innerHTML = `<a class="brand" href="#path"><span class="bico">${turtle('happy', '', true)}</span><span>Жолооны шалгалт</span></a>${pills()}`;
   $('#bnav').innerHTML = links;
   const top3 = mostMissed().slice(0, 3);
   $('#rail').innerHTML = pills() +
-    `<div class="box"><h3>Өдрийн зорилго</h3><div class="goalrow"><span style="color:var(--orange)">${IC.bolt.replace('class="ico"', 'class="ico" style="width:42px;height:42px"')}</span><div><div class="small" style="margin-bottom:6px">${Math.min(todayXP(), GOAL)} / ${GOAL} XP</div><div class="bar" style="--b:var(--orange)"><i style="width:${pct(Math.min(todayXP(), GOAL), GOAL)}%"></i></div></div></div></div>` +
+    `<div class="box"><h3>Өдрийн зорилго</h3><div class="goalrow"><span style="color:var(--blue)">${IC.road.replace('class="ico"', 'class="ico" style="width:42px;height:42px"')}</span><div><div class="small" style="margin-bottom:6px">${Math.min(todayXP(), GOAL)} / ${GOAL} км</div><div class="bar" style="--b:var(--orange)"><i style="width:${pct(Math.min(todayXP(), GOAL), GOAL)}%"></i></div></div></div></div>` +
     `<div class="box"><h3>Их алддаг асуултууд <a href="#status">Бүгд</a></h3>${top3.length ? `<ul class="minilist">${top3.map(id => `<li><b>×${wrongs(id)}</b><span>${esc(qPreview(Q.get(id)))}</span></li>`).join('')}</ul><button class="btn red wide sm" style="margin-top:14px" data-act="drillmiss">Их алддагаа давтах</button>` : '<p class="small">Одоогоор алдаа алга. Хичээл хийх тусам энд таны хамгийн их алддаг асуултууд гарч ирнэ.</p>'}</div>` +
     `<div class="box" style="display:flex;gap:14px;align-items:center">${turtle('serious').replace('class="mascot ', 'style="width:84px;height:84px;flex:none" class="mascot ')}<div><h3 style="margin-bottom:6px">Шалгалтын горим</h3><p class="small" style="margin-bottom:12px">20 асуулт, 20 минут, жинхэнэ шалгалт шиг.</p><a class="btn sm blue" href="#exam">Шалгалт өгөх</a></div></div>`;
 }
@@ -405,26 +454,40 @@ function chrome(r) {
 /* ---------- learning path ---------- */
 const OFF = [0, 46, 68, 46, 0, -46, -68, -46];
 const nodeName = (u, n) => n >= u.nodes ? 'Ангиллын тест' : `${n + 1}-р хичээл`;
+const NODE = 70, NGAP = 24, NTOP = 28, NTIP = 44;
+const nodeY = (n, tip) => NTOP + NODE / 2 + n * (NODE + NGAP) + (tip >= 0 && n >= tip ? NTIP : 0);
+function roadSVG(count, tip) {
+  let d = 'M0 0', px = 0, py = 0;
+  for (let n = 0; n < count; n++) { const x = OFF[n % OFF.length], y = nodeY(n, tip), m = (py + y) / 2; d += `C${px} ${m} ${x} ${m} ${x} ${y}`; px = x; py = y; }
+  const h = py + NODE / 2 + 44;
+  d += `L${px} ${h}`;
+  return `<svg class="road" viewBox="-130 0 260 ${h}" width="260" height="${h}" aria-hidden="true"><path class="r1" d="${d}"/><path class="r2" d="${d}"/><path class="r3" d="${d}"/></svg>`;
+}
 function unitHTML(i, isCur) {
-  const s = ust(i), u = s.u;
-  let nodes = '';
-  for (let n = 0; n <= u.nodes; n++) {
+  const s = ust(i), u = s.u, count = u.nodes + 1;
+  let nodes = '', tip = -1;
+  for (let n = 0; n < count; n++) {
     const test = n === u.nodes;
     let st = 'lock';
     if (s.done) st = 'done';
     else if (s.open) st = n < s.lessons ? 'done' : n === s.lessons ? 'cur' : 'lock';
-    const icon = test ? IC.trophy : st === 'done' ? IC.check : st === 'lock' ? IC.lock : IC.star;
-    const tip = isCur && st === 'cur' ? `<span class="tip">${test ? 'Тест' : 'Эхлэх'}</span>` : '';
-    nodes += `<li class="node ${st}${test ? ' test' : ''}${tip ? ' tipped' : ''}" style="--x:${OFF[n % OFF.length]}px">${tip}<button type="button" data-act="node" data-u="${i}" data-n="${n}" aria-label="${esc(u.s + ': ' + nodeName(u, n))}">${icon}</button></li>`;
+    const icon = test ? ovoo(st) : st === 'done' ? IC.check : st === 'lock' ? IC.lock : IC.wheel;
+    const tipped = isCur && st === 'cur';
+    if (tipped) tip = n;
+    nodes += `<li class="node ${st}${test ? ' test' : ''}${tipped ? ' tipped' : ''}" style="--x:${OFF[n % OFF.length]}px">${tipped ? `<span class="tip">${test ? 'Тест' : 'Эхлэх'}</span>` : ''}<button type="button" data-act="node" data-u="${i}" data-n="${n}" aria-label="${esc(u.s + ': ' + nodeName(u, n))}">${icon}</button></li>`;
   }
-  // The sign or the turtle stands on the left while the path bends right (nodes 1 to 3).
+  // The sign or the turtle stands on the left while the road bends right (nodes 1 to 3).
   const top = u.nodes >= 3 ? 236 : 150;
   const deco = isCur ? `<div class="buddy" style="--t:${top}px"><div class="say">${esc(buddyLine())}</div>${turtle(s.lessons ? 'wave' : 'happy', 'bob')}</div>`
     : `<div class="deco" style="--t:${top}px"><img src="signs/${DECO[i % DECO.length]}.webp" alt="" loading="lazy"><i></i></div>`;
-  return `<section class="unit ${s.open ? '' : 'locked'}" id="u${i}" style="--uc:${u.c[0]};--ucd:${u.c[1]}">
-    <header class="uhead"><div><small>${i + 1}-р ангилал${s.done ? ' · дууссан' : ''}</small><h2>${esc(u.n)}</h2><p>${u.ids.length} асуулт · ${s.lessons}/${u.nodes} хичээл</p></div><a class="guide" href="#guide-${i}">${IC.book}<span>Гарын авлага</span></a></header>
-    <div class="uprog"><div class="bar thin" style="--b:${u.c[0]}"><i style="width:${s.mp}%"></i></div><span>${s.mp}% эзэмшсэн</span></div>
-    <ol class="nodes">${nodes}</ol>${deco}</section>`;
+  // Something of the steppe stands on the right while the road bends left (nodes 5 to 7).
+  const [k, w] = SCENES[i % SCENES.length];
+  const scene = count >= 7 ? `<div class="scene ${k}" style="--t:${nodeY(5, tip) - 34}px;--w:${w}px">${typeof ART[k] === 'function' ? ART[k](i + 1) : ART[k]}</div>` : '';
+  const col = s.done ? 'var(--green);--ucd:var(--green-d)' : 'var(--blue);--ucd:var(--blue-d)';
+  return `<section class="unit ${s.open ? '' : 'locked'}${s.done ? ' done' : ''}" id="u${i}" style="--uc:${col}">
+    <header class="uhead"><span class="unum">${i + 1}</span><div><small>${s.done ? 'Ангилал · дууссан' : 'Ангилал'}</small><h2>${esc(u.n)}</h2><p>${u.ids.length} асуулт · ${s.lessons}/${u.nodes} хичээл</p></div><a class="guide" href="#guide-${i}">${IC.book}<span>Гарын авлага</span></a></header>
+    <div class="uprog"><div class="bar thin" style="--b:var(--uc)"><i style="width:${s.mp}%"></i></div><span>${s.mp}% эзэмшсэн</span></div>
+    <div class="track">${roadSVG(count, tip)}<ol class="nodes">${nodes}</ol></div>${deco}${scene}</section>`;
 }
 function buddyLine() {
   const st = streakNow();
@@ -435,7 +498,7 @@ function buddyLine() {
 }
 function viewPath() {
   const cu = currentUnit(), ov = overall(), p = pctf(ov.m, ov.total);
-  let h = `<div class="overall">${ring(p)}<div style="flex:1"><h2>Нийт явц: ${ov.done} / ${UNITS.length} ангилал дууссан</h2><div class="small">${ov.m} / ${ov.total} асуултад сүүлд зөв хариулсан</div><div class="bar thin"><i style="width:${p}%"></i></div></div></div>`;
+  let h = `<div class="overall"><div class="ohead"><h2>Үнэмлэх хүртэлх зам</h2><span>${ov.done} / ${UNITS.length} ангилал</span></div>${roadBar(p)}<div class="olab"><span>Эхлэл</span><span>${ov.m} / ${ov.total} асуулт эзэмшсэн</span><span>Үнэмлэх</span></div></div>`;
   h += UNITS.map((u, i) => unitHTML(i, i === cu)).join('');
   h += `<div class="pathend">${turtle(ov.done === UNITS.length ? 'cheer' : 'drive', 'bob')}<p>Бүх ангиллаа дуусгаад жинхэнэ шалгалт шиг <a href="#exam">шалгалт өгөөрэй</a>.</p></div>`;
   return h;
@@ -446,12 +509,12 @@ function popHTML(i, n) {
   let h = `<h4>${esc(u.s)} · ${nodeName(u, n)}</h4>`;
   if (!s.open) return h + `<p>Өмнөх ангиллаа дуусгавал нээгдэнэ. Мэддэг бол тест өгч шууд нээж болно: ${sz} асуултаас дор хаяж ${need} зөв.</p><button class="btn" type="button" data-act="start" data-u="${i}" data-n="${u.nodes}">Тест өгч нээх</button>`;
   if (test) {
-    if (s.done) return h + `<p>Ангилал дууссан. Дахин тест өгч мэдлэгээ шалгаж болно.</p><button class="btn" type="button" data-act="start" data-u="${i}" data-n="${n}">Дахин тест өгөх +20 XP</button>`;
-    if (s.lessons >= u.nodes) return h + `<p>${sz} асуултаас дор хаяж ${need} зөв хариулбал ангилал дуусч, дараагийнх нээгдэнэ.</p><button class="btn" type="button" data-act="start" data-u="${i}" data-n="${n}">Тест эхлэх +20 XP</button>`;
+    if (s.done) return h + `<p>Ангилал дууссан. Дахин тест өгч мэдлэгээ шалгаж болно.</p><button class="btn" type="button" data-act="start" data-u="${i}" data-n="${n}">Дахин тест өгөх +20 км</button>`;
+    if (s.lessons >= u.nodes) return h + `<p>${sz} асуултаас дор хаяж ${need} зөв хариулбал ангилал дуусч, дараагийнх нээгдэнэ.</p><button class="btn" type="button" data-act="start" data-u="${i}" data-n="${n}">Тест эхлэх +20 км</button>`;
     return h + `<p>Хичээлүүдээ дуусгах эсвэл одоо тест өгч алгасаж болно: ${sz} асуултаас дор хаяж ${need} зөв.</p><button class="btn" type="button" data-act="start" data-u="${i}" data-n="${n}">Тестээр алгасах</button>`;
   }
-  if (n < s.lessons) return h + `<p>Энэ хичээл дууссан. Дахин хийхэд урьд нь алдсан болон удаан үзээгүй асуултууд гарна.</p><button class="btn" type="button" data-act="start" data-u="${i}" data-n="${n}">Давтах +10 XP</button>`;
-  if (n === s.lessons) return h + `<p>${sz} асуулт. Алдсан асуулт төгсгөлд дахин гарна.</p><button class="btn" type="button" data-act="start" data-u="${i}" data-n="${n}">Эхлэх +10 XP</button>`;
+  if (n < s.lessons) return h + `<p>Энэ хичээл дууссан. Дахин хийхэд урьд нь алдсан болон удаан үзээгүй асуултууд гарна.</p><button class="btn" type="button" data-act="start" data-u="${i}" data-n="${n}">Давтах +10 км</button>`;
+  if (n === s.lessons) return h + `<p>${sz} асуулт. Алдсан асуулт төгсгөлд дахин гарна.</p><button class="btn" type="button" data-act="start" data-u="${i}" data-n="${n}">Эхлэх +10 км</button>`;
   return h + `<p>Өмнөх хичээлээ дуусгавал нээгдэнэ.</p><button class="btn" type="button" data-act="start" data-u="${i}" data-n="${u.nodes}">Тестээр алгасах</button>`;
 }
 function closePop() { $$('.pop').forEach(p => p.remove()); }
@@ -487,7 +550,7 @@ function viewCards() {
   return `<div class="page"><h1>Карт</h1><p class="lead">Карт бүрийн 20 асуулт <b>холилдож</b> гарна. Шилдэг оноо тань хадгалагдана.</p>
     <div class="seg" role="group"><button type="button" data-act="ctab" data-t="real" aria-pressed="${tab === 'real'}">Жинхэнэ карт (40)</button><button type="button" data-act="ctab" data-t="text" aria-pressed="${tab === 'text'}">Дүрмийн билет (40)</button></div>
     <label class="check"><input type="checkbox" data-act="cexam" ${prefs.cardExam ? 'checked' : ''}> Шалгалт маягаар: 20 минут, хариу төгсгөлд</label>
-    <div class="grid">${list.map(([k, n, b, kind, name]) => `<button class="tile ${b == null ? '' : n - b <= PASS_WRONG ? 'ok' : 'bad'}" type="button" data-act="${kind}" data-k="${k}">${name}<small>${b == null ? n + ' асуулт' : 'Шилдэг ' + b + '/' + n}</small></button>`).join('')}</div>
+    <div class="grid">${list.map(([k, n, b, kind, name]) => `<button class="tile ${b == null ? '' : n - b <= PASS_WRONG ? 'ok' : 'mid'}" type="button" data-act="${kind}" data-k="${k}" aria-label="${name}${b == null ? '' : ', шилдэг ' + b + '/' + n}"><b>${pad2(k)}</b><small>${b == null ? (kind === 'card' ? 'Карт' : 'Билет') : b + '/' + n}</small></button>`).join('')}</div>
     ${tab === 'real' ? `<p class="credit">Жинхэнэ шалгалтын 40 картын зураг, хариултын түлхүүрийг <a href="${esc(D.realSource)}" target="_blank" rel="noopener">Билгүүн Тулга авто сургуулийн сайтаас</a> шууд харуулж байна (интернэт шаардлагатай). Картууд 2019 оных тул цөөн хэдэн хариулт дүрмийн сүүлийн өөрчлөлтөөс зөрж болно.</p>` : '<p class="credit">Дүрмийн билетүүдийг Замын хөдөлгөөний дүрэм болон MNS 4597:2014 стандартаас зохиосон.</p>'}</div>`;
 }
 function viewStatus() {
@@ -500,8 +563,8 @@ function viewStatus() {
   const stat = (ic, col, v, l) => `<div class="stat"><span style="color:${col};display:contents">${ic}</span><div><b>${v}</b><span>${l}</span></div></div>`;
   return `<div class="page">
     <div class="hero">${turtle(miss.length ? 'think' : 'happy')}<div><h1>Таны статус</h1><p>${ov.done} / ${UNITS.length} ангилал дууссан. ${ov.m} / ${ov.total} асуултад сүүлд зөв хариулсан.</p></div></div>
-    <div class="tiles">${stat(IC.flame, 'var(--orange)', streakNow() + ' өдөр', 'Дараалсан өдөр')}${stat(IC.bolt, 'var(--blue)', meta.xp, 'Нийт XP')}
-      ${stat(IC.check, 'var(--green)', ids.length + ' / ' + ALL.length, 'Үзсэн асуулт')}${stat(IC.target, '#ce82ff', tot ? pct(cor, tot) + '%' : '—', 'Зөв хариултын хувь')}
+    <div class="tiles">${stat(IC.sun, 'var(--yellow-d)', streakNow() + ' өдөр', 'Дараалсан өдөр')}${stat(IC.road, 'var(--blue)', meta.xp + ' км', 'Нийт явсан зам')}
+      ${stat(IC.check, 'var(--green)', ids.length + ' / ' + ALL.length, 'Үзсэн асуулт')}${stat(IC.target, 'var(--red)', tot ? pct(cor, tot) + '%' : '—', 'Зөв хариултын хувь')}
       ${stat(IC.exam, '#3d5a80', passed + ' / ' + exams.length, 'Тэнцсэн шалгалт')}${stat(IC.trophy, 'var(--yellow-d)', ov.done + ' / ' + UNITS.length, 'Дууссан ангилал')}</div>
     <div class="sec"><h2>Хамгийн их алддаг асуултууд</h2>${top.length ? `<button class="btn red sm" type="button" data-act="drillmiss">Давтах (${Math.min(miss.length, 15)})</button>` : ''}</div>
     ${top.length ? `<ol class="miss">${top.map((id, k) => { const q = Q.get(id), s = stats[id]; return `<li><span class="rank">${k + 1}</span><div><div class="meta"><span class="tag bad">${wrongs(id)} удаа алдсан</span><span class="tag info">${esc(UNITS[q.u].s)}</span><span class="small">${s[0]} удаа үзсэн${s[2] === 1 ? ' · сүүлд зөв' : ''}</span></div>${q.real ? cropHTML(q, true) : `<div class="qt">${esc(q.q)}</div>`}</div><details><summary>Зөв хариултыг харах</summary><div class="ans">${q.real ? 'Зөв хариулт: ' + (q.a + 1) : esc(q.o[q.a])}</div>${q.real ? '' : `<p class="small" style="margin-top:4px">${esc(q.e)} (${esc(refText(q.r))})</p>`}</details></li>`; }).join('')}</ol>`
@@ -519,6 +582,15 @@ function viewSigns(term = '') {
   }).join('');
   return groups || '<p class="muted">Илэрц олдсонгүй.</p>';
 }
+function termList(f = '') {
+  const t = f.trim().toLowerCase();
+  const out = Object.entries(D.termGroups || {}).map(([g, name]) => {
+    const list = TERMS.filter(x => x.g === g && (!t || x.n.toLowerCase().includes(t) || x.d.toLowerCase().includes(t)));
+    return list.length ? `<h2 class="sg3">${esc(name)}</h2><div class="tgrid">${list.map(x => `<button class="tcard" type="button" data-act="term" data-id="${esc(x.id)}"><img src="terms/${esc(x.id)}.svg" alt="" loading="lazy"><b>${esc(x.n)}</b><span>${esc(x.d)}</span></button>`).join('')}</div>` : '';
+  }).join('');
+  return out || '<p class="muted">Илэрц олдсонгүй.</p>';
+}
+const tolPage = () => `<div class="page"><h1>Тайлбар толь</h1><p class="lead">Асуултад гардаг ${TERMS.length} хүнд үгийг зурагтай тайлбарлав. Хичээлийн үеэр доогуур нь цэгээр зурсан үг эсвэл «Үгийн тайлбар» дээр дарахад мөн гарна.</p><input class="search" id="tq" type="search" placeholder="Жишээ нь: цан үлээгүүр, ивүүр" aria-label="Үг хайх"><div id="tres">${termList()}</div></div>`;
 const signsPage = () => `<div class="page"><h1>Замын тэмдэг</h1><p class="lead">MNS 4597:2014 стандартын 7 бүлгийн бүх тэмдэг. Дугаар эсвэл нэрээр хайна.</p><input class="search" id="sq" type="search" placeholder="Жишээ нь: гол зам, 2.27" aria-label="Тэмдэг хайх"><div id="sres">${viewSigns()}</div></div>`;
 
 /* ---------- lesson screen ---------- */
@@ -528,15 +600,17 @@ function renderLearn() {
   const id = S.queue[S.pos], q = Q.get(id), again = S.pos >= S.ids.length;
   const kind = again ? `<div class="lkind re">${IC.redo} Өмнөх алдаа</div>`
     : q.real ? `<div class="lkind real">${IC.card} Жинхэнэ шалгалтын асуулт · Карт ${q.c}</div>`
-    : `<div class="lkind">${IC.star} ${S.test ? 'Ангиллын тест' : esc(UNITS[q.u].s)}</div>`;
-  const combo = S.combo >= 3 ? `<div class="combo">${IC.flame} ${S.combo} дараалан зөв!</div>` : '';
+    : `<div class="lkind">${S.test ? 'Ангиллын тест' : `${q.u + 1} · ${esc(UNITS[q.u].s)}`}</div>`;
+  const combo = S.combo >= 3 ? `<div class="combo">${IC.gauge} ${S.combo} дараалан зөв!</div>` : '';
+  // A definition question keeps its words unexplained until it is answered.
+  const show = !q.df;
   const body = q.real ? `<p class="small" style="margin-bottom:10px">Зурган дээрх асуултын зөв хариултын дугаарыг сонго.</p>${cropHTML(q)}`
-    : `<h1 class="lq">${esc(q.q)}</h1>${q.s ? `<img class="lsign" src="signs/${esc(q.s)}" alt="Замын тэмдэг">` : ''}`;
+    : `<h1 class="lq" id="lq">${stemHTML(q, show)}</h1>${q.s ? `<img class="lsign" src="signs/${esc(q.s)}" alt="Замын тэмдэг">` : ''}`;
   const opts = S.perm[id].map((oi, j) => q.real
     ? `<button class="opt" type="button" data-act="sel" data-o="${oi}" aria-label="${oi + 1}-р хариулт">${oi + 1}</button>`
     : `<button class="opt" type="button" data-act="sel" data-o="${oi}"><span class="k">${j + 1}</span><span>${esc(q.o[oi])}</span></button>`).join('');
-  focusEl().innerHTML = `<div class="stage"><header class="ltop"><button class="iconbtn" type="button" data-act="quit" aria-label="Хичээлээс гарах">${IC.x}</button><div class="bar" role="progressbar" aria-label="Явц"><i id="lbar" style="width:${lpct()}%"></i></div><button class="iconbtn" type="button" data-act="mute" aria-label="Дуу асаах, унтраах">${prefs.sound ? IC.vol : IC.mute}</button></header>
-    <main class="lbody">${combo}${kind}${body}<div class="opts${q.real ? ' nums' : ''}" id="opts">${opts}</div></main><footer class="lfoot" id="lfoot"></footer></div>`;
+  focusEl().innerHTML = `<div class="stage"><header class="ltop"><button class="iconbtn" type="button" data-act="quit" aria-label="Хичээлээс гарах">${IC.x}</button>${roadBar(lpct(), true)}<button class="iconbtn" type="button" data-act="mute" aria-label="Дуу асаах, унтраах">${prefs.sound ? IC.vol : IC.mute}</button></header>
+    <main class="lbody"><div class="lmeta">${kind}${combo}</div>${body}<div class="opts${q.real ? ' nums' : ''}" id="opts">${opts}</div><div class="tchips" id="tchips">${chipsHTML(q, show)}</div></main><footer class="lfoot" id="lfoot"></footer></div>`;
   paintLearn();
   const nx = Q.get(S.queue[S.pos + 1]);
   if (nx?.real) new Image().src = nx.img;
@@ -559,9 +633,10 @@ function paintLearn() {
   const ok = S.lastOk;
   const ans = ok ? '' : `<p>${q.real ? (q.a + 1) + '-р хариулт' : esc(q.o[q.a])}</p>`;
   const why = q.real ? `<small>${q.e ? esc(q.e) + ' (' + esc(refText(q.r)) + ') · ' : ''}Карт ${q.c}, ${q.n}-р асуулт${q.fx ? ' · эх сурвалжийн түлхүүрийг дүрмээр зассан' : ''}</small>` : `<small>${esc(q.e)} (${esc(refText(q.r))})</small>`;
+  if (q.df) { const l = $('#lq'); if (l) l.innerHTML = stemHTML(q, true); $('#tchips').innerHTML = chipsHTML(q, true); }
   f.className = 'lfoot ' + (ok ? 'ok' : 'no');
-  f.innerHTML = `<div class="in"><div class="fb">${turtle(ok ? 'joy' : 'sad', ok ? 'hop' : 'shake')}<div><h3>${ok ? any(PRAISE) : 'Зөв хариулт:'}</h3>${ans}${why}</div></div><button class="btn ${ok ? '' : 'red'}" type="button" data-act="next">${ok ? 'Үргэлжлүүлэх' : 'Ойлголоо'}</button></div>`;
-  $('#lbar').style.width = lpct() + '%';
+  f.innerHTML = `<div class="in"><div class="fb">${light(ok)}${turtle(ok ? 'joy' : 'sad', ok ? 'hop' : 'shake')}<div><h3>${ok ? any(PRAISE) : 'Зөв хариулт:'}</h3>${ans}${why}</div></div><button class="btn ${ok ? 'green' : 'red'}" type="button" data-act="next">${ok ? 'Үргэлжлүүлэх' : 'Ойлголоо'}</button></div>`;
+  $('#lbar').style.width = lpct() + '%'; $('#lmark').style.left = lpct() + '%';
   f.querySelector('[data-act=next]').focus({preventScroll: true});
 }
 
@@ -618,7 +693,7 @@ function renderDone() {
   }
   else { good = n - sc <= PASS_WRONG || p >= 80; mood = good ? 'cheer' : 'think'; title = `${sc} / ${n}`; sub = S.mode === 'card' || S.mode === 'ticket' ? (n - sc <= PASS_WRONG ? 'Шалгалтын шаардлага хангалаа!' : `${n - sc} алдаа. Шалгалтад 2-оос ихгүй алдаа гаргах ёстой.`) : 'Дадлага дууслаа.'; }
   const time = fmtTime(Math.min(S.end - S.start, S.limit || Infinity));
-  const tiles = `<div class="dt"><div style="--c:var(--yellow-d)"><small>Авсан XP</small><b>${IC.bolt}+${S.xp}</b></div><div style="--c:${good ? 'var(--green)' : 'var(--red)'}"><small>${S.type === 'exam' || S.mode === 'card' || S.mode === 'ticket' ? 'Оноо' : 'Зөв'}</small><b>${S.type === 'exam' ? sc + '/' + n : p + '%'}</b></div><div style="--c:var(--blue)"><small>Хугацаа</small><b>${IC.clock}${time}</b></div></div>`;
+  const tiles = `<div class="dt"><div style="--c:var(--yellow-d)"><small>Явсан зам</small><b>${IC.road}+${S.xp} км</b></div><div style="--c:${good ? 'var(--green)' : 'var(--red)'}"><small>${S.type === 'exam' || S.mode === 'card' || S.mode === 'ticket' ? 'Оноо' : 'Зөв'}</small><b>${S.type === 'exam' ? sc + '/' + n : p + '%'}</b></div><div style="--c:var(--blue)"><small>Хугацаа</small><b>${IC.clock}${time}</b></div></div>`;
   let progress = '';
   const ov = overall();
   if (unit) {
@@ -646,7 +721,7 @@ const here = () => location.hash.slice(1) || 'path';
 const resumeHTML = () => S && !S.done ? `<div class="resume"><span>Дуусаагүй ${S.type === 'exam' ? 'шалгалт' : 'хичээл'}: <b>${esc(S.title)}</b></span><button class="btn sm blue" type="button" data-act="resume">Үргэлжлүүлэх</button></div>` : '';
 function go(h) { if (location.hash !== '#' + h) location.hash = h; else route(); }
 function route() {
-  closePop(); askDone?.(false);
+  closePop(); askDone?.(false); $$('dialog.tsheet').forEach(d => d.close());
   let r = location.hash.slice(1) || 'path', arg = null;
   const m = r.match(/^guide-(\d+)$/); if (m) { r = 'guide'; arg = +m[1]; }
   if (/^u\d+$/.test(r)) { arg = r; r = 'path'; }
@@ -659,7 +734,7 @@ function route() {
   if (r !== 'test') clearInterval(timer);
   if (focus) { ({learn: renderLearn, test: renderTest, done: renderDone})[r](); window.scrollTo(0, 0); return; }
   focusEl().innerHTML = '';
-  const views = {path: viewPath, exam: viewExam, cards: viewCards, status: viewStatus, signs: signsPage, guide: () => viewGuide(arg)};
+  const views = {path: viewPath, exam: viewExam, cards: viewCards, status: viewStatus, signs: signsPage, tol: tolPage, guide: () => viewGuide(arg)};
   if (!views[r]) r = 'path';
   $('#col').innerHTML = resumeHTML() + views[r]();
   chrome(r === 'guide' ? 'path' : r);
@@ -690,12 +765,15 @@ const ACT = {
   sound: b => { prefs.sound = b.checked; save(K.prefs, prefs); },
   mute: b => { prefs.sound = !prefs.sound; save(K.prefs, prefs); b.innerHTML = prefs.sound ? IC.vol : IC.mute; },
   reset: async () => {
-    if (!await ask({title: 'Бүх явцаа устгах уу?', text: 'XP, дараалсан өдөр, ангиллын явц, статус, шалгалтын түүх бүгд устна. Буцаах боломжгүй.', yes: 'Устгах', no: 'Болих'})) return;
+    if (!await ask({title: 'Бүх явцаа устгах уу?', text: 'Явсан км, дараалсан өдөр, ангиллын явц, статус, шалгалтын түүх бүгд устна. Буцаах боломжгүй.', yes: 'Устгах', no: 'Болих'})) return;
     clearInterval(timer); S = null;
     for (const k of [...Object.values(K), 'zhd.v1.sess', 'zhd.v1.prefs']) if (k !== K.prefs) localStorage.removeItem(k);
     loadState();
     toast('Явц устлаа.'); go('path');
   },
+  term: b => openTerm(b.dataset.id),
+  tclose: b => b.closest('dialog')?.close(),
+  tpractice: b => { const t = TERM.get(b.dataset.id); b.closest('dialog')?.close(); if (t) startPractice(t.n, pickFor(TERM_Q.get(t.id) || [], LESSON_N * 2), {from: here()}); },
   sel: b => lSelect(+b.dataset.o),
   check: () => lCheck(false), skip: () => lCheck(true), next: lNext,
   quit: async () => {
@@ -731,7 +809,7 @@ const ACT = {
     startPractice(was.title, pickFor(was.ids, was.ids.length), {retry: was.retry, from: was.from});
   })
 };
-const STARTS = new Set(['start', 'gpractice', 'realexam', 'textexam', 'card', 'ticket', 'drillmiss', 'drilllast']);
+const STARTS = new Set(['start', 'gpractice', 'realexam', 'textexam', 'card', 'ticket', 'drillmiss', 'drilllast', 'tpractice']);
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]');
   if (!e.target.closest('.pop') && !(b && b.dataset.act === 'node')) closePop();
@@ -743,7 +821,10 @@ document.addEventListener('click', e => {
   else f(b, e);
 });
 document.addEventListener('change', e => { const b = e.target.closest('input[data-act]'); if (b && ACT[b.dataset.act]) ACT[b.dataset.act](b, e); });
-document.addEventListener('input', e => { if (e.target.id === 'sq') $('#sres').innerHTML = viewSigns(e.target.value); });
+document.addEventListener('input', e => {
+  if (e.target.id === 'sq') $('#sres').innerHTML = viewSigns(e.target.value);
+  if (e.target.id === 'tq') $('#tres').innerHTML = termList(e.target.value);
+});
 document.addEventListener('load', e => { const im = e.target; if (im.tagName === 'IMG' && im.parentElement?.classList.contains('crop')) im.parentElement.classList.remove('loading'); }, true);
 document.addEventListener('error', e => {
   const im = e.target;
@@ -755,8 +836,8 @@ document.addEventListener('error', e => {
 addEventListener('hashchange', route);
 addEventListener('keydown', e => {
   const t = e.target instanceof Element ? e.target : document.body;
-  // Keys go to the open confirm box, not to the screen behind it.
-  if (askDone || e.ctrlKey || e.metaKey || e.altKey || t.matches('input,textarea')) return;
+  // Keys go to the open confirm box or glossary sheet, not to the screen behind it.
+  if (askDone || $('dialog.tsheet[open]') || e.ctrlKey || e.metaKey || e.altKey || t.matches('input,textarea')) return;
   if (!S || S.done) { if (e.key === 'Enter' && document.body.classList.contains('focus') && !t.matches('button, summary, a')) { $('[data-act=doneok]')?.click(); e.preventDefault(); } return; }
   const r = location.hash.slice(1);
   const n = '12345'.indexOf(e.key);

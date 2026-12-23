@@ -192,6 +192,86 @@ def validate(q, where):
             fail(f"{where}: forbidden option {x!r}")
 
 
+# ---------- glossary ----------
+# data/terms.json lists hard words with a plain explanation; terms/<id>.svg is each one's picture.
+# A term matches at the start of a word and takes any ending ("шил арчуур" also finds "шил арчуурын").
+LETTERS = "а-яөүёa-z"
+DEFINES = re.compile(r"(?<![а-яөүё])(гэж\s+(юу|ямар|аль|хэн|нэрл|хэлэ|ойлго|тооц)|гэдэг\s+(нь|нэр|ойлгол|үг)|гэх\s+вэ|гэнэ\s+вэ|гэдэг\s+вэ)", re.I)
+
+
+def utf16(s, i):
+    """Index i of s counted the way JavaScript counts string positions."""
+    return len(s[:i].encode("utf-16-le")) // 2
+
+
+def load_terms(questions, real):
+    with open(os.path.join(ROOT, "data", "terms.json"), encoding="utf-8") as f:
+        doc = json.load(f)
+    groups, terms, rxs, ids = doc["groups"], [], [], set()
+    real_ids = {r["id"] for r in real}
+    for t in doc["terms"]:
+        tid = t["id"]
+        if not re.fullmatch(r"[a-z0-9-]+", tid) or tid in ids:
+            fail(f"term {tid!r}: the id must be unique and use a-z, 0-9 and -")
+        ids.add(tid)
+        if t["g"] not in groups:
+            fail(f"term {tid}: unknown group {t['g']!r}")
+        if not t.get("n") or not t.get("d"):
+            fail(f"term {tid}: needs a name and an explanation")
+        if not os.path.exists(os.path.join(ROOT, "terms", tid + ".svg")):
+            fail(f"term {tid}: picture terms/{tid}.svg is missing")
+        bad = sorted(set(t.get("cards", [])) - real_ids)
+        if bad:
+            fail(f"term {tid}: unknown card questions {bad}")
+        try:
+            rx = re.compile(f"(?<![{LETTERS}0-9])(?:{'|'.join(t['m'])})[{LETTERS}]*", re.I) if t["m"] else None
+        except re.error as e:
+            fail(f"term {tid}: bad match pattern ({e})")
+        rxs.append(rx)
+        terms.append({"id": tid, "n": t["n"], "g": t["g"], "d": t["d"]})
+
+    def spans(text):
+        """Non-overlapping term matches in text, longer ones first."""
+        found = [(m.start(), m.end(), k) for k, rx in enumerate(rxs) if rx for m in rx.finditer(text)]
+        found.sort(key=lambda x: (x[0] - x[1], x[0]))
+        taken = []
+        for a, b, k in found:
+            if all(b <= x or a >= y for x, y, _ in taken):
+                taken.append((a, b, k))
+        return sorted(taken)
+
+    def found(text):
+        return sorted((m.start(), k) for k, rx in enumerate(rxs) if rx for m in rx.finditer(text))
+
+    for q in questions:
+        # Every term in the question gets a chip, even one inside a longer term ("ажлын тоормос" in
+        # "ажлын тоормосны систем"); only the non-overlapping ones are underlined in the text.
+        used = []
+        stem = spans(q["q"])
+        for a, k in found(q["q"]) + [x for o in q["o"] for x in found(o)]:
+            if k not in used:
+                used.append(k)
+        if used:
+            q["tm"] = used
+            first = {}
+            for a, b, k in stem:
+                first.setdefault(k, (a, b))
+            if first:
+                q["tw"] = sorted([utf16(q["q"], a), utf16(q["q"], b), k] for k, (a, b) in first.items())
+        if q["u"] == 0 or DEFINES.search(q["q"]):
+            q["df"] = 1
+    by_card = {}
+    for k, t in enumerate(doc["terms"]):
+        for c in t.get("cards", []):
+            by_card.setdefault(c, []).append(k)
+    for r in real:
+        if r["id"] in by_card:
+            r["tm"] = by_card[r["id"]]
+        if r["u"] == 0:
+            r["df"] = 1
+    return groups, terms
+
+
 def main():
     signs = json.load(open(os.path.join(DATA, "signs.json"), encoding="utf-8"))
     sections = []
@@ -303,6 +383,7 @@ def main():
         unknown = set(notes) - {r["id"] for r in real}
         if unknown:
             fail(f"notes for unknown card questions: {sorted(unknown)}")
+    term_groups, terms = load_terms(questions, real)
     out = {
         "built": "2026-12-24",
         "sources": [
@@ -317,12 +398,16 @@ def main():
         "tickets": tickets,
         "signs": sign_list,
         "real": real,
+        "terms": terms,
+        "termGroups": term_groups,
         "realSource": "https://bilguuntulga.com/durmiin-test/",
     }
     js = "window.QDATA = " + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\n"
     with open(os.path.join(ROOT, "data.js"), "w", encoding="utf-8") as f:
         f.write(js)
     sys.stdout.reconfigure(encoding="utf-8")
+    linked = sum(1 for q in questions + real if q.get("tm"))
+    print(f"{len(terms)} glossary terms, used by {linked} questions")
     print(f"{len(questions)} questions, {n_tickets} tickets, {len(topics)} topics, {len(real)} real card questions, data.js {len(js.encode())//1024} KB")
     for s in sections:
         cnt = sum(1 for q in questions if q["id"][0] == s["k"])

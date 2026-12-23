@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 110">
+<rect x="0" y="96" width="160" height="14" fill="#9AA0A8"/>
+<rect x="0" y="26" width="129" height="58" rx="9" fill="#F2B300" fill-opacity="0.3"/>
+<rect x="98" y="79" width="56" height="6" rx="2" fill="#3A4049"/>
+<path d="M102 79V77Q102 75 104 75H122Q124 75 124 77V79Z" fill="#1E2329"/>
+<rect x="6" y="73" width="118" height="6" rx="2" fill="#3A4049"/>
+<path d="M90 79V89M86 90H94" stroke="#3A4049" stroke-width="3" stroke-linecap="round"/>
+<g fill="#2B3036"><circle cx="20" cy="88" r="8"/><circle cx="38" cy="88" r="8"/><circle cx="112" cy="88" r="8"/></g><g fill="#C7CDD4"><circle cx="20" cy="88" r="4"/><circle cx="38" cy="88" r="4"/><circle cx="112" cy="88" r="4"/></g><g fill="#8A939D"><circle cx="20" cy="88" r="1.6"/><circle cx="38" cy="88" r="1.6"/><circle cx="112" cy="88" r="1.6"/></g>
+<rect x="4" y="31" width="120" height="43" rx="3" fill="#3E7CC9" stroke="#2B3440" stroke-width="3" stroke-linejoin="round"/>
+<path d="M34 34.5V70.5M64 34.5V70.5M94 34.5V70.5" stroke="#6FA0DC" stroke-width="2"/>
+<path d="M127 84V43Q127 38 132 38H147Q152 38 153.5 43L156 55V84Z" fill="#F4F6F8" stroke="#2B3440" stroke-width="3" stroke-linejoin="round"/>
+<path d="M138 43.5H148Q149.5 43.5 150 45L152 54H138Z" fill="#CFE6F7"/>
+<path d="M135 44V79" stroke="#B0B8C2" stroke-width="2" stroke-linecap="round"/>
+<rect x="151" y="75" width="8" height="9" rx="2" fill="#3A4049"/>
+<path d="M132 84A11 11 0 0 1 154 84Z" fill="#2B3440"/>
+<g fill="#2B3036"><circle cx="143" cy="88" r="8"/></g><g fill="#C7CDD4"><circle cx="143" cy="88" r="4"/></g><g fill="#8A939D"><circle cx="143" cy="88" r="1.6"/></g>
+</svg>
