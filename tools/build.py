@@ -264,8 +264,8 @@ def main():
     # real exam cards: pictures stay on the source site, only page layout + answer keys are kept
     real = []
     cards_path = os.path.join(DATA, "cards.json")
-    labels = json.load(open(os.path.join(DATA, "real_labels.json"), encoding="utf-8"))
     if os.path.exists(cards_path):
+        labels = json.load(open(os.path.join(DATA, "real_labels.json"), encoding="utf-8"))
         cards = json.load(open(cards_path, encoding="utf-8"))["cards"]
         for c in cards:
             for i, key in enumerate(c["key"]):
@@ -277,6 +277,10 @@ def main():
                 if qid not in labels:
                     fail(f"{qid}: no category label")
                 unit, k = labels[qid]
+                if not 1 <= unit <= len(UNITS):
+                    fail(f"{qid}: category {unit} is not 1..{len(UNITS)}")
+                if not 2 <= k <= 5:
+                    fail(f"{qid}: {k} options, expected 2..5")
                 if key > k:
                     fail(f"{qid}: answer {key} but only {k} options")
                 pg = c["pages"][i // 10]

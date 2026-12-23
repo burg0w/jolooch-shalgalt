@@ -6,7 +6,8 @@ const D = window.QDATA;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-if (!D) { $('#col').innerHTML = '<p>data.js файл олдсонгүй. index.html-тэй нэг хавтаст байгаа эсэхийг шалгана уу.</p>'; return; }
+// A data.js from an older version (cached by the browser) has no units.
+if (!D || !D.units) { $('#col').innerHTML = '<p style="padding:24px">Асуултын файл ачаалагдсангүй эсвэл хуучин байна. Хуудсыг дахин ачаална уу (Ctrl+F5).</p>'; return; }
 
 /* The real theory exam (журам 4.3, 6.1): 20 questions, 20 minutes, 90% (18+) correct to pass. */
 const EXAM_N = 20, EXAM_MIN = 20, PASS_WRONG = 2;
@@ -30,13 +31,17 @@ const TEXT_IDS = D.questions.map(q => q.id), REAL_IDS = D.real.map(r => r.id), A
 const CARDS = [...new Set(D.real.map(r => r.c))].sort((a, b) => a - b);
 
 /* ---------- saved state ---------- */
-let stats = load(K.stats, {});           // id -> [times seen, times correct, last answer 1|0]
-let exams = load(K.exams, []);           // [{d, s, n, sec, r}]
-let tbest = load(K.tickets, {}), cbest = load(K.cards, {});
-let prog = Object.assign({u: {}, skip: {}}, load(K.prog, {}));   // u[i] = {l: lessons done, t: unit test passed}
-let seen = load(K.seen, {});             // id -> session number when last shown
-let meta = Object.assign({tick: 0, xp: 0, days: {}, streak: 0, last: ''}, load(K.meta, {}));
-let prefs = Object.assign({sound: true, cardExam: false, cardTab: 'real', sort: 'path'}, load(K.prefs, {}));
+let stats, exams, tbest, cbest, prog, seen, meta, prefs;
+function loadState() {
+  stats = load(K.stats, {});          // id -> [times seen, times correct, last answer: 1 right, 0 wrong, 2 cleared by the old site]
+  exams = load(K.exams, []);          // [{d, s, n, sec, r}]
+  tbest = load(K.tickets, {}); cbest = load(K.cards, {});
+  prog = Object.assign({u: {}}, load(K.prog, {}));    // u[i] = {l: lessons done, t: unit test passed}
+  seen = load(K.seen, {});            // id -> session number when last shown
+  meta = Object.assign({tick: 0, xp: 0, days: {}, streak: 0, last: ''}, load(K.meta, {}));
+  prefs = Object.assign({sound: true, cardExam: false, cardTab: 'real', sort: 'path'}, load(K.prefs, {}));
+}
+loadState();
 let S = null, timer = null;
 
 /* ---------- helpers ---------- */
@@ -68,7 +73,9 @@ function ask({title, text = '', yes, no = 'Болих', mood = 'sad'}) {
       `<button class="${exam ? 'ebtn' : 'btn wide'}" type="button" data-v="0">${esc(no)}</button><button class="${exam ? 'ebtn end' : 'btn ghost wide warn'}" type="button" data-v="1">${esc(yes)}</button></div>`;
     const done = v => { if (askDone !== done) return; askDone = null; d.close(); d.remove(); res(v); };
     askDone = done;
-    d.addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) done(b.dataset.v === '1'); else if (e.target === d) done(false); });
+    // A click on the dark backdrop cancels; a click on the box's own padding does not.
+    const outside = e => { const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
+    d.addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) done(b.dataset.v === '1'); else if (e.target === d && outside(e)) done(false); });
     d.addEventListener('cancel', e => { e.preventDefault(); done(false); });
     document.body.append(d); d.showModal(); d.querySelector('[data-v="0"]').focus();
   });
@@ -198,7 +205,7 @@ const uprog = i => prog.u[i] || (prog.u[i] = {l: 0, t: 0});
 function ust(i) {
   const u = UNITS[i], p = prog.u[i] || {l: 0, t: 0};
   const done = !!p.t, lessons = done ? u.nodes : Math.min(p.l || 0, u.nodes);
-  const open = i === 0 || done || lessons > 0 || !!prog.skip[i] || !!prog.u[i - 1]?.t;
+  const open = i === 0 || done || lessons > 0 || !!prog.u[i - 1]?.t;
   const m = u.ids.filter(mastered).length;
   return {u, done, lessons, open, m, mp: pct(m, u.ids.length)};
 }
@@ -213,7 +220,7 @@ function pickFor(pool, n, review = 3) {
   const older = (a, b) => (seen[a] || 0) - (seen[b] || 0) || rnd.get(a) - rnd.get(b);
   const back = pool.filter(id => stats[id]?.[2] === 0).sort(older).slice(0, review), took = new Set(back);
   const fresh = pool.filter(id => !stats[id]).sort(older);
-  const rest = pool.filter(id => stats[id] && !took.has(id)).sort((a, b) => stats[a][2] - stats[b][2] || older(a, b));
+  const rest = pool.filter(id => stats[id] && !took.has(id)).sort((a, b) => mastered(a) - mastered(b) || older(a, b));
   return shuffle([...back, ...fresh, ...rest].slice(0, n));
 }
 /* Exams deal from a shuffled deck that is saved between visits: no question comes back until the whole pool has been dealt. */
@@ -224,16 +231,49 @@ function drawDeck(name, pool, n) {
   decks[name] = d.slice(n); save(K.deck, decks);
   return d.slice(0, n);
 }
+// Questions of an exam that was left unanswered go back to the front of their deck.
+function undeal(name, ids) {
+  if (!ids.length) return;
+  const decks = load(K.deck, {}), back = new Set(ids);
+  decks[name] = ids.concat((decks[name] || []).filter(id => !back.has(id))); save(K.deck, decks);
+}
+/* Every real card follows one plan: question 1 is about terms and vehicle classes, 3 to 5 about signs, 6 markings,
+   7 traffic lights, and so on to first aid at 20. A practice exam takes its k-th question from all cards' k-th questions. */
+const BY_POS = Array.from({length: EXAM_N}, (_, k) => REAL_IDS.filter(id => Q.get(id).n === k + 1));
+const deckOf = id => { const q = Q.get(id); return q.real ? 'real' + q.n : 'text'; };
 
 /* ---------- sessions ---------- */
 const optCount = q => q.real ? Math.max(q.k || 5, q.a + 1) : q.o.length;
 const permFor = q => q.real ? [...Array(optCount(q)).keys()] : shuffle(q.o.map((_, i) => i));
 function persist() { save(K.sess, S && !S.done ? S : null); }
+const answeredAny = s => s.type === 'exam' ? s.ans.some(a => a != null) : Object.keys(s.first).length > 0;
+/* Ends the open session without results. A real exam's unanswered questions return to the deck. */
+function dropSession() {
+  if (S && !S.done && S.type === 'exam' && S.mode === 'exam') {
+    const left = S.ids.filter((id, k) => S.ans[k] == null), by = {};
+    for (const id of left) (by[deckOf(id)] ||= []).push(id);
+    for (const [name, ids] of Object.entries(by)) undeal(name, ids);
+  }
+  clearInterval(timer); S = null; persist();
+}
+/* Starting something new while a lesson or exam is half done asks first. */
+async function canStart() {
+  if (!S || S.done) return true;
+  if (answeredAny(S)) {
+    const exam = S.type === 'exam';
+    if (!await ask({title: `Дуусаагүй ${exam ? 'шалгалт' : 'хичээл'} байна`, text: `«${S.title}» дуусаагүй байна. Шинийг эхлүүлбэл ${exam ? 'энэ шалгалтын хариултууд' : 'энэ хичээлийн явц'} устна.`, yes: 'Шинийг эхлүүлэх', no: 'Болих', mood: 'think'})) return false;
+  }
+  dropSession();
+  return true;
+}
 function begin(s) {
   meta.tick++; save(K.meta, meta);
   const ov = overall();
   S = Object.assign({start: Date.now(), done: false, pre: {ovDone: ov.done, ovM: ov.m}}, s);
-  if (S.unit != null) { const u = ust(S.unit); Object.assign(S.pre, {lessons: u.lessons, mp: u.mp}); }
+  if (S.unit != null) {
+    const u = ust(S.unit), nx = UNITS[S.unit + 1] ? ust(S.unit + 1) : null;
+    Object.assign(S.pre, {lessons: u.lessons, mp: u.mp, done: u.done, open: u.open, nextOpen: nx ? nx.open : true});
+  }
   S.perm = Object.fromEntries(S.ids.map(id => [id, permFor(Q.get(id))]));
   persist();
 }
@@ -262,7 +302,8 @@ function startTicket(t) {
   if (prefs.cardExam) startExam({mode: 'ticket', ref: t, title: `Билет ${t}`, ids, limit: EXAM_MIN * 60000});
   else startPractice(`Билет ${t}`, ids, {mode: 'ticket', ref: t});
 }
-const startRealExam = () => startExam({mode: 'exam', src: 'real', title: 'Ерөнхий мэдлэгийн тест', ids: drawDeck('real', REAL_IDS, EXAM_N), limit: EXAM_MIN * 60000});
+const startRealExam = () => startExam({mode: 'exam', src: 'real', title: 'Ерөнхий мэдлэгийн тест', limit: EXAM_MIN * 60000,
+  ids: BY_POS.map((pool, k) => drawDeck('real' + (k + 1), pool.length ? pool : REAL_IDS, 1)[0])});
 const startTextExam = () => startExam({mode: 'exam', src: 'text', title: 'Дүрмийн асуултын тест', ids: drawDeck('text', TEXT_IDS, EXAM_N), limit: EXAM_MIN * 60000});
 const mostMissed = () => ALL.filter(id => wrongs(id) > 0).sort((a, b) => wrongs(b) - wrongs(a) || wrongs(b) / stats[b][0] - wrongs(a) / stats[a][0] || (seen[b] || 0) - (seen[a] || 0));
 
@@ -293,7 +334,7 @@ function finishLearn() {
     if (S.mode === 'lesson') { if (S.node >= (p.l || 0)) p.l = Math.min(u.nodes, S.node + 1); xp = 10 + (score === n ? 5 : 0); }
     else {
       S.passed = score >= Math.ceil(TEST_PASS * n);
-      if (S.passed) { p.t = 1; p.l = u.nodes; prog.skip[S.unit] = 1; xp = 20; } else xp = 5;
+      if (S.passed) { p.t = 1; p.l = u.nodes; xp = 20; } else xp = 5;
     }
   } else if (S.mode === 'card' || S.mode === 'ticket') {
     const best = S.mode === 'card' ? cbest : tbest;
@@ -303,9 +344,13 @@ function finishLearn() {
   sfx(S.mode === 'test' && !S.passed ? 'no' : 'done');
   go('done');
 }
-function finishExam() {
+/* quiet: the exam ran out of time while the page was closed; score it without sound or moving to the result. */
+function finishExam(quiet) {
   if (!S || S.type !== 'exam' || S.done) return;
   clearInterval(timer);
+  const answered = answeredAny(S);
+  // An exam finished with nothing answered is not an attempt: no result, no XP, and its questions go back to the deck.
+  if (!answered && (S.mode === 'exam' || quiet)) { dropSession(); if (!quiet) { toast('Хариулт алга тул шалгалт тооцогдсонгүй.'); go('exam'); } return; }
   S.done = true; S.end = Date.now();
   let score = 0;
   // A question left blank counts as wrong for the exam, but goes into the statistics only if it was answered.
@@ -314,7 +359,10 @@ function finishExam() {
   if (S.mode === 'exam') { exams.unshift({d: stamp(), s: score, n: S.ids.length, sec: Math.round((Math.min(S.end - S.start, S.limit || Infinity)) / 1000), r: S.src === 'real' ? 1 : 0}); exams = exams.slice(0, 50); save(K.exams, exams); }
   if (S.mode === 'card') { cbest[S.ref] = Math.max(cbest[S.ref] ?? 0, score); save(K.cards, cbest); }
   if (S.mode === 'ticket') { tbest[S.ref] = Math.max(tbest[S.ref] ?? 0, score); save(K.tickets, tbest); }
-  S.xp = 15 + (S.passed ? 10 : 0); addXP(S.xp); touchStreak(); saveAll(); persist();
+  S.xp = answered ? 15 + (S.passed ? 10 : 0) : 0;
+  if (S.xp) { addXP(S.xp); touchStreak(); }
+  saveAll(); persist();
+  if (quiet) return;
   sfx(S.passed ? 'done' : 'no');
   go('done');
 }
@@ -350,7 +398,7 @@ function chrome(r) {
   const top3 = mostMissed().slice(0, 3);
   $('#rail').innerHTML = pills() +
     `<div class="box"><h3>Өдрийн зорилго</h3><div class="goalrow"><span style="color:var(--orange)">${IC.bolt.replace('class="ico"', 'class="ico" style="width:42px;height:42px"')}</span><div><div class="small" style="margin-bottom:6px">${Math.min(todayXP(), GOAL)} / ${GOAL} XP</div><div class="bar" style="--b:var(--orange)"><i style="width:${pct(Math.min(todayXP(), GOAL), GOAL)}%"></i></div></div></div></div>` +
-    `<div class="box"><h3>Их алддаг асуултууд <a href="#status">Бүгд</a></h3>${top3.length ? `<ul class="minilist">${top3.map(id => `<li><b>×${wrongs(id)}</b><span>${esc(qPreview(Q.get(id)))}</span></li>`).join('')}</ul><button class="btn red wide sm" style="margin-top:14px" data-act="drillmiss">Эдгээрийг давтах</button>` : '<p class="small">Одоогоор алдаа алга. Хичээл хийх тусам энд таны хамгийн их алддаг асуултууд гарч ирнэ.</p>'}</div>` +
+    `<div class="box"><h3>Их алддаг асуултууд <a href="#status">Бүгд</a></h3>${top3.length ? `<ul class="minilist">${top3.map(id => `<li><b>×${wrongs(id)}</b><span>${esc(qPreview(Q.get(id)))}</span></li>`).join('')}</ul><button class="btn red wide sm" style="margin-top:14px" data-act="drillmiss">Их алддагаа давтах</button>` : '<p class="small">Одоогоор алдаа алга. Хичээл хийх тусам энд таны хамгийн их алддаг асуултууд гарч ирнэ.</p>'}</div>` +
     `<div class="box" style="display:flex;gap:14px;align-items:center">${turtle('serious').replace('class="mascot ', 'style="width:84px;height:84px;flex:none" class="mascot ')}<div><h3 style="margin-bottom:6px">Шалгалтын горим</h3><p class="small" style="margin-bottom:12px">20 асуулт, 20 минут, жинхэнэ шалгалт шиг.</p><a class="btn sm blue" href="#exam">Шалгалт өгөх</a></div></div>`;
 }
 
@@ -387,9 +435,7 @@ function buddyLine() {
 }
 function viewPath() {
   const cu = currentUnit(), ov = overall(), p = pctf(ov.m, ov.total);
-  let h = '';
-  if (S && !S.done) h += `<div class="resume"><span>Дуусаагүй ${S.type === 'exam' ? 'шалгалт' : 'хичээл'}: <b>${esc(S.title)}</b></span><button class="btn sm blue" type="button" data-act="resume">Үргэлжлүүлэх</button></div>`;
-  h += `<div class="overall">${ring(p)}<div style="flex:1"><h2>Нийт явц: ${ov.done} / ${UNITS.length} ангилал дууссан</h2><div class="small">${ov.m} / ${ov.total} асуултад сүүлд зөв хариулсан</div><div class="bar thin"><i style="width:${p}%"></i></div></div></div>`;
+  let h = `<div class="overall">${ring(p)}<div style="flex:1"><h2>Нийт явц: ${ov.done} / ${UNITS.length} ангилал дууссан</h2><div class="small">${ov.m} / ${ov.total} асуултад сүүлд зөв хариулсан</div><div class="bar thin"><i style="width:${p}%"></i></div></div></div>`;
   h += UNITS.map((u, i) => unitHTML(i, i === cu)).join('');
   h += `<div class="pathend">${turtle(ov.done === UNITS.length ? 'cheer' : 'drive', 'bob')}<p>Бүх ангиллаа дуусгаад жинхэнэ шалгалт шиг <a href="#exam">шалгалт өгөөрэй</a>.</p></div>`;
   return h;
@@ -415,8 +461,9 @@ function viewGuide(i) {
   const u = UNITS[i];
   if (!u) return viewPath();
   const text = u.ids.filter(id => !Q.get(id).real), real = u.ids.filter(id => Q.get(id).real);
-  return `<div class="page"><a class="btn white sm" href="#path">← Зам</a>
-    <h1 style="margin-top:18px">${esc(u.n)}</h1><p class="lead">${i + 1}-р ангилал. ${esc(u.d)}. ${text.length} дүрмийн асуулт, ${real.length} жинхэнэ шалгалтын асуулт.</p>
+  const desc = /[.?!]$/.test(u.d) ? u.d : u.d + '.';
+  return `<div class="page"><a class="btn white sm" href="#u${i}">← Зам</a>
+    <h1 style="margin-top:18px">${esc(u.n)}</h1><p class="lead">${i + 1}-р ангилал. ${esc(desc)} ${text.length} дүрмийн асуулт, ${real.length} жинхэнэ шалгалтын асуулт.</p>
     <button class="btn" type="button" data-act="gpractice" data-u="${i}" style="margin-bottom:8px">10 асуултаар дадлага хийх</button>
     ${text.length ? `<h2 class="sg3">Дүрмийн асуултууд</h2><div class="rv">${text.map(id => reviewItem(id)).join('')}</div>` : ''}
     ${real.length ? `<h2 class="sg3">Жинхэнэ шалгалтын асуултууд</h2><div class="rv">${real.map(id => reviewItem(id)).join('')}</div><p class="credit">Зураг болон хариултын түлхүүр: <a href="${esc(D.realSource)}" target="_blank" rel="noopener">Билгүүн Тулга авто сургууль</a>.</p>` : ''}</div>`;
@@ -424,10 +471,9 @@ function viewGuide(i) {
 function viewExam() {
   const passed = exams.filter(e => e.n - e.s <= PASS_WRONG).length;
   const last = exams.slice(0, 10);
-  const resume = S && !S.done && S.type === 'exam' ? `<div class="resume"><span>Дуусаагүй шалгалт: <b>${esc(S.title)}</b></span><button class="btn sm blue" type="button" data-act="resume">Үргэлжлүүлэх</button></div>` : '';
-  return `<div class="page">${resume}<h1>Шалгалт</h1><p class="lead">Жинхэнэ онолын шалгалт шиг: хариу нь зөвхөн төгсгөлд гарна.</p>
+  return `<div class="page"><h1>Шалгалт</h1><p class="lead">Жинхэнэ онолын шалгалт шиг: хариу нь зөвхөн төгсгөлд гарна.</p>
     <div class="examcard"><header><b>Жолоодох эрхийн онолын шалгалт</b></header>
-      <div class="ebody">${turtle('serious')}<ul><li>20 асуулт, 20 минут</li><li>18 буюу 90%-иас дээш зөв бол тэнцэнэ</li><li>Хугацаа дуусахаас өмнө хариултаа өөрчилж болно</li><li>Нэг асуулт дахин гарахгүй: бүх асуулт дуустал шинэ асуулт ирнэ</li></ul></div>
+      <div class="ebody">${turtle('serious')}<ul><li>20 асуулт, 20 минут</li><li>18 ба түүнээс дээш зөв бол тэнцэнэ (90%)</li><li>Хугацаа дуусахаас өмнө хариултаа өөрчилж болно</li><li>Жинхэнэ асуултын шалгалт картын бүтцийг дагана: 1-р асуулт нэр томьёо, 3–5 нь тэмдэг гэх мэт</li><li>Нэг асуулт дахин гарахгүй: бүх асуулт дуустал шинэ асуулт ирнэ</li></ul></div>
       <div class="eact"><button class="ebtn" type="button" data-act="realexam">Шалгалт эхлүүлэх (жинхэнэ асуулт)</button><button class="ebtn alt" type="button" data-act="textexam">Дүрмийн асуултаар</button></div></div>
     <div class="sec"><h2>Сүүлийн шалгалтууд</h2><span class="small">${exams.length ? `${passed} / ${exams.length} тэнцсэн` : ''}</span></div>
     ${last.length ? `<ul class="hist">${last.map(e => { const ok = e.n - e.s <= PASS_WRONG; return `<li><span>${esc(e.d)}<br><span class="small">${e.r ? 'Жинхэнэ асуулт' : 'Дүрмийн асуулт'} · ${fmtTime(e.sec * 1000)}</span></span><b>${e.s} / ${e.n}</b><span class="tag ${ok ? 'ok' : 'bad'}">${ok ? 'Тэнцсэн' : 'Тэнцээгүй'}</span></li>`; }).join('')}</ul>` : '<p class="muted">Одоогоор шалгалт өгөөгүй байна.</p>'}
@@ -458,8 +504,8 @@ function viewStatus() {
       ${stat(IC.check, 'var(--green)', ids.length + ' / ' + ALL.length, 'Үзсэн асуулт')}${stat(IC.target, '#ce82ff', tot ? pct(cor, tot) + '%' : '—', 'Зөв хариултын хувь')}
       ${stat(IC.exam, '#3d5a80', passed + ' / ' + exams.length, 'Тэнцсэн шалгалт')}${stat(IC.trophy, 'var(--yellow-d)', ov.done + ' / ' + UNITS.length, 'Дууссан ангилал')}</div>
     <div class="sec"><h2>Хамгийн их алддаг асуултууд</h2>${top.length ? `<button class="btn red sm" type="button" data-act="drillmiss">Давтах (${Math.min(miss.length, 15)})</button>` : ''}</div>
-    ${top.length ? `<ol class="miss">${top.map((id, k) => { const q = Q.get(id), s = stats[id]; return `<li><span class="rank">${k + 1}</span><div><div class="meta"><span class="tag bad">${wrongs(id)} удаа алдсан</span><span class="tag info">${esc(UNITS[q.u].s)}</span><span class="small">${s[0]} удаа үзсэн${s[2] ? ' · сүүлд зөв' : ''}</span></div>${q.real ? cropHTML(q, true) : `<div class="qt">${esc(q.q)}</div>`}</div><details><summary>Зөв хариултыг харах</summary><div class="ans">${q.real ? 'Зөв хариулт: ' + (q.a + 1) : esc(q.o[q.a])}</div>${q.real ? '' : `<p class="small" style="margin-top:4px">${esc(q.e)} (${esc(refText(q.r))})</p>`}</details></li>`; }).join('')}</ol>`
-      : '<p class="muted">Одоогоор алдсан асуулт алга. Хичээл, шалгалт өгөх тусам таны хамгийн их алддаг асуултууд энд эрэмбэлэгдэнэ.</p>'}
+    ${top.length ? `<ol class="miss">${top.map((id, k) => { const q = Q.get(id), s = stats[id]; return `<li><span class="rank">${k + 1}</span><div><div class="meta"><span class="tag bad">${wrongs(id)} удаа алдсан</span><span class="tag info">${esc(UNITS[q.u].s)}</span><span class="small">${s[0]} удаа үзсэн${s[2] === 1 ? ' · сүүлд зөв' : ''}</span></div>${q.real ? cropHTML(q, true) : `<div class="qt">${esc(q.q)}</div>`}</div><details><summary>Зөв хариултыг харах</summary><div class="ans">${q.real ? 'Зөв хариулт: ' + (q.a + 1) : esc(q.o[q.a])}</div>${q.real ? '' : `<p class="small" style="margin-top:4px">${esc(q.e)} (${esc(refText(q.r))})</p>`}</details></li>`; }).join('')}</ol>`
+      : '<p class="muted">Одоогоор алдсан асуулт алга. Хичээл хийж, шалгалт өгөх тусам таны хамгийн их алддаг асуултууд энд эрэмбэлэгдэнэ.</p>'}
     ${lw ? `<div class="danger" style="border-style:solid"><span>Сүүлд буруу хариулсан <b>${lw}</b> асуулт байна.</span><button class="btn sm" type="button" data-act="drilllast">Алдаагаа давтах</button></div>` : ''}
     <div class="sec"><h2>Ангилал бүрийн явц</h2><div class="seg" role="group" style="margin:0;flex:none"><button type="button" data-act="sort" data-s="path" aria-pressed="${prefs.sort !== 'weak'}">Дарааллаар</button><button type="button" data-act="sort" data-s="weak" aria-pressed="${prefs.sort === 'weak'}">Сул нь эхэнд</button></div></div>
     <div class="ulist">${order.map(i => { const s = ust(i), u = s.u, acc = unitAcc(u); return `<a class="urow ${s.open ? '' : 'locked'}" href="#u${i}" data-act="gounit" data-u="${i}" style="--uc:${u.c[0]};text-decoration:none;color:inherit"><span class="num">${s.done ? IC.check : i + 1}</span><span class="nm">${esc(u.n)}<br><span class="small">${s.lessons}/${u.nodes} хичээл · ${acc == null ? 'эхлээгүй' : 'зөв ' + acc + '%'}</span></span><span class="pc">${s.mp}%</span><div class="bar thin" style="--b:${u.c[0]}"><i style="width:${s.mp}%"></i></div></a>`; }).join('')}</div>
@@ -556,11 +602,13 @@ function renderDone() {
   if (S.type === 'exam') { good = S.passed; mood = good ? 'cheer' : 'sad'; title = good ? 'Тэнцлээ!' : 'Тэнцсэнгүй'; sub = good ? `Баяр хүргэе! ${n} асуултаас ${sc} зөв.` : `${n} асуултаас ${sc} зөв, ${n - sc} алдаа. Тэнцэхэд ${PASS_WRONG}-оос ихгүй алдаа гаргах ёстой. Алдаагаа давтаад дахин оролдоорой.`; }
   else if (S.mode === 'test') {
     good = S.passed; mood = good ? 'cheer' : 'sad';
-    title = good ? `${S.unit + 1}-р ангилал дууслаа!` : 'Энэ удаад болсонгүй';
+    const again = S.pre.done;
+    title = !good ? 'Энэ удаад болсонгүй' : again ? 'Дахин тэнцлээ!' : `${S.unit + 1}-р ангилал дууслаа!`;
     const next = UNITS[S.unit + 1];
-    sub = !good ? `Тэнцэхийн тулд ${n} асуултаас дор хаяж ${Math.ceil(TEST_PASS * n)} зөв байх ёстой. Энэ удаа ${sc} зөв. Хичээлүүдээ давтаад дахин оролдоорой.`
+    sub = !good ? `Тэнцэхийн тулд ${n} асуултаас дор хаяж ${Math.ceil(TEST_PASS * n)} зөв байх ёстой. Энэ удаа ${sc} зөв. ` + (S.pre.open ? 'Хичээлүүдээ давтаад дахин оролдоорой.' : 'Өмнөх ангиллуудаасаа үргэлжлүүлэн үзээд дахин оролдоорой.')
+      : again ? `${n} асуултаас ${sc} зөв. Энэ ангиллыг сайн мэдэж байна.`
       : ovNow.done === UNITS.length ? 'Бүх ангилал дууслаа! Одоо жинхэнэ шалгалт шиг шалгалт өгөөрэй.'
-      : `«${unit.n}» ангиллыг эзэмшлээ. Нийт ${ovNow.done} / ${UNITS.length} ангилал дууслаа.` + (next && !ust(S.unit + 1).done ? ` Дараагийнх нээгдлээ: ${next.n}.` : '');
+      : `«${unit.n}» ангиллыг эзэмшлээ. Нийт ${ovNow.done} / ${UNITS.length} ангилал дууслаа.` + (next && !S.pre.nextOpen ? ` Дараагийнх нээгдлээ: ${next.n}.` : '');
   }
   else if (S.mode === 'lesson') {
     const s = ust(S.unit);
@@ -570,7 +618,7 @@ function renderDone() {
   }
   else { good = n - sc <= PASS_WRONG || p >= 80; mood = good ? 'cheer' : 'think'; title = `${sc} / ${n}`; sub = S.mode === 'card' || S.mode === 'ticket' ? (n - sc <= PASS_WRONG ? 'Шалгалтын шаардлага хангалаа!' : `${n - sc} алдаа. Шалгалтад 2-оос ихгүй алдаа гаргах ёстой.`) : 'Дадлага дууслаа.'; }
   const time = fmtTime(Math.min(S.end - S.start, S.limit || Infinity));
-  const tiles = `<div class="dt"><div style="--c:var(--yellow-d)"><small>Нийт XP</small><b>${IC.bolt}+${S.xp}</b></div><div style="--c:${good ? 'var(--green)' : 'var(--red)'}"><small>${S.type === 'exam' || S.mode === 'card' || S.mode === 'ticket' ? 'Оноо' : 'Зөв'}</small><b>${S.type === 'exam' ? sc + '/' + n : p + '%'}</b></div><div style="--c:var(--blue)"><small>Хугацаа</small><b>${IC.clock}${time}</b></div></div>`;
+  const tiles = `<div class="dt"><div style="--c:var(--yellow-d)"><small>Авсан XP</small><b>${IC.bolt}+${S.xp}</b></div><div style="--c:${good ? 'var(--green)' : 'var(--red)'}"><small>${S.type === 'exam' || S.mode === 'card' || S.mode === 'ticket' ? 'Оноо' : 'Зөв'}</small><b>${S.type === 'exam' ? sc + '/' + n : p + '%'}</b></div><div style="--c:var(--blue)"><small>Хугацаа</small><b>${IC.clock}${time}</b></div></div>`;
   let progress = '';
   const ov = overall();
   if (unit) {
@@ -594,7 +642,8 @@ function renderDone() {
 function leaveDone(where) { const was = S; S = null; persist(); if (where) return where(was); go(was && (was.mode === 'card' || was.mode === 'ticket') ? 'cards' : was && was.type === 'exam' ? 'exam' : was && was.mode === 'practice' && was.from ? was.from : 'path'); }
 
 /* ---------- router ---------- */
-let lastMain = 'path';
+const here = () => location.hash.slice(1) || 'path';
+const resumeHTML = () => S && !S.done ? `<div class="resume"><span>Дуусаагүй ${S.type === 'exam' ? 'шалгалт' : 'хичээл'}: <b>${esc(S.title)}</b></span><button class="btn sm blue" type="button" data-act="resume">Үргэлжлүүлэх</button></div>` : '';
 function go(h) { if (location.hash !== '#' + h) location.hash = h; else route(); }
 function route() {
   closePop(); askDone?.(false);
@@ -612,9 +661,8 @@ function route() {
   focusEl().innerHTML = '';
   const views = {path: viewPath, exam: viewExam, cards: viewCards, status: viewStatus, signs: signsPage, guide: () => viewGuide(arg)};
   if (!views[r]) r = 'path';
-  $('#col').innerHTML = views[r]();
+  $('#col').innerHTML = resumeHTML() + views[r]();
   chrome(r === 'guide' ? 'path' : r);
-  lastMain = r;
   if (r === 'path') {
     const target = arg ? $('#' + arg) : $('.node .tip')?.closest('.node');
     if (target) target.scrollIntoView({block: arg ? 'start' : 'center'}); else window.scrollTo(0, 0);
@@ -635,16 +683,17 @@ const ACT = {
   card: b => startCard(+b.dataset.k), ticket: b => startTicket(+b.dataset.k),
   ctab: b => { prefs.cardTab = b.dataset.t; save(K.prefs, prefs); route(); },
   cexam: b => { prefs.cardExam = b.checked; save(K.prefs, prefs); },
-  drillmiss: () => startPractice('Их алддаг асуултууд', shuffle(mostMissed().slice(0, 15)), {retry: true, from: 'status'}),
-  drilllast: () => startPractice('Алдаагаа давтах', pickFor(lastWrong(), 20), {retry: true, from: 'status'}),
+  drillmiss: () => startPractice('Их алддаг асуултууд', shuffle(mostMissed().slice(0, 15)), {retry: true, from: here()}),
+  drilllast: () => startPractice('Алдаагаа давтах', pickFor(lastWrong(), 20), {retry: true, from: here()}),
   sort: b => { prefs.sort = b.dataset.s; save(K.prefs, prefs); route(); },
   gounit: (b, e) => { e.preventDefault(); location.hash = 'u' + b.dataset.u; },
   sound: b => { prefs.sound = b.checked; save(K.prefs, prefs); },
   mute: b => { prefs.sound = !prefs.sound; save(K.prefs, prefs); b.innerHTML = prefs.sound ? IC.vol : IC.mute; },
   reset: async () => {
     if (!await ask({title: 'Бүх явцаа устгах уу?', text: 'XP, дараалсан өдөр, ангиллын явц, статус, шалгалтын түүх бүгд устна. Буцаах боломжгүй.', yes: 'Устгах', no: 'Болих'})) return;
-    for (const k of Object.values(K)) localStorage.removeItem(k);
-    stats = {}; exams = []; tbest = {}; cbest = {}; prog = {u: {}, skip: {}}; seen = {}; meta = {tick: 0, xp: 0, days: {}, streak: 0, last: ''}; S = null;
+    clearInterval(timer); S = null;
+    for (const k of [...Object.values(K), 'zhd.v1.sess', 'zhd.v1.prefs']) if (k !== K.prefs) localStorage.removeItem(k);
+    loadState();
     toast('Явц устлаа.'); go('path');
   },
   sel: b => lSelect(+b.dataset.o),
@@ -653,7 +702,7 @@ const ACT = {
     if (!S || S.type !== 'learn') return;
     if (Object.keys(S.first).length && !await ask({title: 'Хичээлээ орхих уу?', text: 'Одоо гарвал энэ хичээл дуусаагүйд тооцогдоно.', yes: 'Гарах', no: 'Үргэлжлүүлэх'})) return;
     if (!S || S.done) return;
-    const from = S.from || (S.mode === 'card' || S.mode === 'ticket' ? 'cards' : 'path'); S = null; persist(); go(from);
+    const from = S.from || (S.mode === 'card' || S.mode === 'ticket' ? 'cards' : 'path'); dropSession(); go(from);
   },
   eans: b => { S.ans[S.idx] = +b.dataset.o; persist(); renderTest(); },
   eprev: () => { S.idx = Math.max(0, S.idx - 1); persist(); renderTest(); },
@@ -667,7 +716,7 @@ const ACT = {
   equit: async () => {
     if (!await ask({title: 'Шалгалтаас гарах уу?', text: 'Шалгалт тооцогдохгүй, хариултууд хадгалагдахгүй.', yes: 'Гарах', no: 'Үргэлжлүүлэх'})) return;
     if (!S || S.done) return;
-    clearInterval(timer); const from = S.mode === 'exam' ? 'exam' : 'cards'; S = null; persist(); go(from);
+    const from = S.mode === 'exam' ? 'exam' : 'cards'; dropSession(); go(from);
   },
   doneok: () => leaveDone(),
   donemiss: () => leaveDone(was => {
@@ -682,13 +731,16 @@ const ACT = {
     startPractice(was.title, pickFor(was.ids, was.ids.length), {retry: was.retry, from: was.from});
   })
 };
+const STARTS = new Set(['start', 'gpractice', 'realexam', 'textexam', 'card', 'ticket', 'drillmiss', 'drilllast']);
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]');
   if (!e.target.closest('.pop') && !(b && b.dataset.act === 'node')) closePop();
   if (!b || b.disabled) return;
   if (b.tagName === 'INPUT') return;
   const f = ACT[b.dataset.act];
-  if (f) f(b, e);
+  if (!f) return;
+  if (STARTS.has(b.dataset.act)) { e.preventDefault(); canStart().then(ok => { if (ok) f(b, e); }); }
+  else f(b, e);
 });
 document.addEventListener('change', e => { const b = e.target.closest('input[data-act]'); if (b && ACT[b.dataset.act]) ACT[b.dataset.act](b, e); });
 document.addEventListener('input', e => { if (e.target.id === 'sq') $('#sres').innerHTML = viewSigns(e.target.value); });
@@ -705,7 +757,7 @@ addEventListener('keydown', e => {
   const t = e.target instanceof Element ? e.target : document.body;
   // Keys go to the open confirm box, not to the screen behind it.
   if (askDone || e.ctrlKey || e.metaKey || e.altKey || t.matches('input,textarea')) return;
-  if (!S || S.done) { if (e.key === 'Enter' && document.body.classList.contains('focus') && !t.matches('button')) { $('[data-act=doneok]')?.click(); e.preventDefault(); } return; }
+  if (!S || S.done) { if (e.key === 'Enter' && document.body.classList.contains('focus') && !t.matches('button, summary, a')) { $('[data-act=doneok]')?.click(); e.preventDefault(); } return; }
   const r = location.hash.slice(1);
   const n = '12345'.indexOf(e.key);
   if (r === 'learn' && S.type === 'learn') {
@@ -722,12 +774,32 @@ addEventListener('claude:export', e => e.detail?.setRows?.('#col', D.questions.m
   'Дугаар': q.id, 'Ангилал': UNITS[q.u].n, 'Асуулт': q.q, 'Хувилбарууд': q.o.join(' | '), 'Зөв хариулт': q.o[q.a], 'Тайлбар': q.e + ' (' + refText(q.r) + ')'
 }))));
 
+addEventListener('storage', e => {
+  if (e.key != null && (!e.key.startsWith('zhd.') || e.key === K.sess)) return;
+  loadState();
+  if (!document.body.classList.contains('focus') && !askDone) { const y = scrollY; route(); scrollTo(0, y); }
+});
+
 /* ---------- boot ---------- */
 window.claude?.hot?.snapshot?.(() => ({sess: S}));
+const obj = v => v != null && typeof v === 'object' && !Array.isArray(v);
+const idx = (v, n) => Number.isInteger(v) && v >= 0 && v < n;
+function validSession(s) {
+  if (!obj(s) || s.done || !Array.isArray(s.ids) || !s.ids.length || !s.ids.every(id => Q.has(id)) || !obj(s.pre) || typeof s.start !== 'number') return false;
+  if (!obj(s.perm) || !s.ids.every(id => Array.isArray(s.perm[id]) && s.perm[id].length === optCount(Q.get(id)))) return false;
+  if (s.type === 'exam') return Array.isArray(s.ans) && s.ans.length === s.ids.length && s.ans.every((a, k) => a == null || idx(a, optCount(Q.get(s.ids[k])))) && idx(s.idx, s.ids.length);
+  if (s.type === 'learn') return Array.isArray(s.queue) && s.queue.every(id => s.perm[id]) && idx(s.pos, s.queue.length) && obj(s.first) && obj(s.chosen) && Array.isArray(s.okIds);
+  return false;
+}
 const boot = data => {
   const saved = data?.sess ?? load(K.sess, null);
-  const stale = s => s.type === 'exam' && s.limit && Date.now() - s.start > s.limit + 60000;
-  if (saved && saved.ids && saved.ids.every(id => Q.has(id)) && (saved.type === 'learn' || saved.type === 'exam') && !stale(saved)) S = saved;
+  if (validSession(saved)) {
+    S = saved;
+    if (S.type === 'exam' && S.limit && Date.now() - S.start > S.limit) {
+      finishExam(true);
+      if (S && here() !== 'test') { toast(`Шалгалтын хугацаа дууссан: ${S.score} / ${S.ids.length}. Дүн нь хадгалагдлаа.`); S = null; }
+    }
+  } else if (saved) save(K.sess, null);
   route();
 };
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
