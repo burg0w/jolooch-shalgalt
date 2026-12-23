@@ -376,7 +376,7 @@ function reviewItem(id, chosen, show) {
   const q = Q.get(id), ok = chosen === q.a, bad = show && !ok, unit = `<span class="tag info">${esc(UNITS[q.u].s)}</span>`;
   if (q.real) {
     const your = show ? (chosen == null ? '<p class="no">Хариулаагүй</p>' : ok ? '<p class="ok">Таны хариулт зөв</p>' : `<p class="no">Таны хариулт: ${chosen + 1}</p>`) : '';
-    return `<article class="${bad ? 'bad' : ''}"><h4>Карт ${q.c}, ${q.n}-р асуулт ${unit}</h4>${cropHTML(q, true)}${your}<p class="ok">Зөв хариулт: ${q.a + 1}${q.fx ? ' <span class="small">(эх сурвалжийн түлхүүрт алдаатай байсныг дүрмээр зассан)</span>' : ''}</p></article>`;
+    return `<article class="${bad ? 'bad' : ''}"><h4>Карт ${q.c}, ${q.n}-р асуулт ${unit}</h4>${cropHTML(q, true)}${your}<p class="ok">Зөв хариулт: ${q.a + 1}${q.fx ? ' <span class="small">(эх сурвалжийн түлхүүрт алдаатай байсныг дүрмээр зассан)</span>' : ''}</p>${q.e ? `<p class="ex">${esc(q.e)} (${esc(refText(q.r))})</p>` : ''}</article>`;
   }
   const your = show ? (chosen == null ? '<p class="no">Хариулаагүй</p>' : ok ? '' : `<p class="no">Таны хариулт: ${esc(q.o[chosen])}</p>`) : '';
   return `<article class="${bad ? 'bad' : ''}">${q.s ? `<img class="sg" src="signs/${esc(q.s)}" alt="" loading="lazy">` : ''}<h4>${esc(q.q)}</h4>${your}<p class="ok">Зөв хариулт: ${esc(q.o[q.a])}</p><p class="ex">${esc(q.e)} (${esc(refText(q.r))})</p></article>`;
@@ -558,7 +558,7 @@ function paintLearn() {
   }
   const ok = S.lastOk;
   const ans = ok ? '' : `<p>${q.real ? (q.a + 1) + '-р хариулт' : esc(q.o[q.a])}</p>`;
-  const why = q.real ? `<small>Карт ${q.c}, ${q.n}-р асуулт${q.fx ? ' · эх сурвалжийн түлхүүрийг дүрмээр зассан' : ''}</small>` : `<small>${esc(q.e)} (${esc(refText(q.r))})</small>`;
+  const why = q.real ? `<small>${q.e ? esc(q.e) + ' (' + esc(refText(q.r)) + ') · ' : ''}Карт ${q.c}, ${q.n}-р асуулт${q.fx ? ' · эх сурвалжийн түлхүүрийг дүрмээр зассан' : ''}</small>` : `<small>${esc(q.e)} (${esc(refText(q.r))})</small>`;
   f.className = 'lfoot ' + (ok ? 'ok' : 'no');
   f.innerHTML = `<div class="in"><div class="fb">${turtle(ok ? 'joy' : 'sad', ok ? 'hop' : 'shake')}<div><h3>${ok ? any(PRAISE) : 'Зөв хариулт:'}</h3>${ans}${why}</div></div><button class="btn ${ok ? '' : 'red'}" type="button" data-act="next">${ok ? 'Үргэлжлүүлэх' : 'Ойлголоо'}</button></div>`;
   $('#lbar').style.width = lpct() + '%';

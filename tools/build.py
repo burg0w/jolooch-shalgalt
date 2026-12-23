@@ -266,6 +266,9 @@ def main():
     cards_path = os.path.join(DATA, "cards.json")
     if os.path.exists(cards_path):
         labels = json.load(open(os.path.join(DATA, "real_labels.json"), encoding="utf-8"))
+        notes_path = os.path.join(DATA, "real_notes.json")
+        # explanations written for single card questions: {id: {"e": text, "r": rules clauses}}
+        notes = json.load(open(notes_path, encoding="utf-8")) if os.path.exists(notes_path) else {}
         cards = json.load(open(cards_path, encoding="utf-8"))["cards"]
         for c in cards:
             for i, key in enumerate(c["key"]):
@@ -291,7 +294,15 @@ def main():
                         "b": box, "a": key, "k": k, "u": unit - 1}
                 if fixed:
                     item["fx"] = 1
+                if qid in notes:
+                    note = notes[qid]
+                    if not note.get("e") or not note.get("r"):
+                        fail(f"{qid}: a note needs both e and r")
+                    item["e"], item["r"] = note["e"], note["r"]
                 real.append(item)
+        unknown = set(notes) - {r["id"] for r in real}
+        if unknown:
+            fail(f"notes for unknown card questions: {sorted(unknown)}")
     out = {
         "built": "2026-12-24",
         "sources": [
